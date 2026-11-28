@@ -12,7 +12,6 @@ shadcn
 supabase
 supabase-postgres-best-practices
 supabase-server
-stately
 state-management
 xstate-v6
 ai-sdk
@@ -20,3 +19,12 @@ agent-browser
 effect-ts
 herdr-viz
 treg
+composition-patterns
+deploy-to-vercel
+react-best-practices
+react-view-transitions
+vercel-cli-with-tokens
+vercel-optimize
+web-design-guidelines
+writing-guidelines
+stately
