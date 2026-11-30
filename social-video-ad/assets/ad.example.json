@@ -1,0 +1,24 @@
+{
+  "_about": "Worked example: Anchorpoint Builders fly-through ad, 2026-11-30. `at` is seconds on the FINAL timeline (opening card included).",
+  "name": "anchorpoint-builders-ad",
+  "footage": "assets/footage.mp4",
+  "footage_at": 3.0,
+  "lufs": -14,
+  "voice": { "id": "au7LhxsXo88gJ2TuF2wp", "name": "Pinay", "model": "eleven_v3", "stability": 0.5, "similarity": 0.8 },
+  "lines": [
+    { "id": "l1", "at": 0.6,  "shot": "Opening card",            "text": "May lote ka na? Bago ka gumastos ng milyon-milyon... tingnan mo muna 'yung bahay mo." },
+    { "id": "l2", "at": 9.0,  "shot": "Living, dining, kitchen", "text": "O, ito na siya, in 3D. Living room, dining, kitchen... kumpleto sa gamit. Parang nandiyan ka na talaga." },
+    { "id": "l3", "at": 17.5, "shot": "Master bedroom",          "text": "Makikita mo kung kasya 'yung kama, saan 'yung bintana, sakto ba 'yung laki ng kwarto." },
+    { "id": "l4", "at": 24.0, "shot": "Facade rising",           "text": "Gawa namin 'yan from your floor plan, o kahit idea lang." },
+    { "id": "l5", "at": 28.5, "shot": "Second floor unit",       "text": "Up to three floors, may drone shot pa, para kita mo 'yung buong bahay, inside and out." },
+    { "id": "l6", "at": 36.0, "shot": "Unit bedroom",            "text": "Mas madali mag-decide, at walang sayang sa construction." },
+    { "id": "l7", "at": 42.5, "shot": "Third floor unit",        "text": "Ngayon, libre 'yung 3D preview para sa first three homeowners." },
+    { "id": "l8", "at": 54.6, "shot": "Closing card",            "text": "[warm] Anchorpoint Builders. See your home before you build it. Message mo lang kami!" }
+  ],
+  "music": {
+    "prompt": "Warm, modern, hopeful instrumental for a home design and real estate ad. Soft felt piano and light acoustic guitar over gentle airy pads, subtle soft kick and shaker groove, 95 BPM. Calm and premium, leaves plenty of room for a voiceover. Gentle build in the middle, then resolves to a clean soft ending at the very end. No vocals.",
+    "length_s": 52,
+    "gain_db": -15,
+    "extend": { "at": 30.0, "beats": 16, "bpm": 95, "xfade": 1.5 }
+  }
+}
