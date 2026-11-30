@@ -40,9 +40,9 @@ in `ad.json`. Generate one short line with `--line` to hear it before a full tak
 
 ## The key
 
-`scripts/with-key.sh` uses `ELEVENLABS_API_KEY` from the environment, else reads it from the mise
-project named by `ELEVENLABS_MISE_DIR` (default `~/Documents/Coding/startups/cravingsph`, where
-it sits in `mise.local.toml`). Keep the key out of chat, files and command lines.
+`scripts/with-key.sh` uses `ELEVENLABS_API_KEY` from the environment, else runs the command through
+`fnox exec --only ELEVENLABS_API_KEY`. The key lives in global fnox (`~/.config/fnox/config.toml`),
+like every key used across repositories; see the `cross-repo-secrets` skill. Keep the key out of chat, files and command lines.
 
 ## Music prompt
 
