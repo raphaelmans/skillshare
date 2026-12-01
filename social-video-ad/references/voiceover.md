@@ -49,3 +49,16 @@ like every key used across repositories; see the `cross-repo-secrets` skill. Kee
 Say the mood, the instruments, the tempo in BPM, that it must leave room for a voiceover, that it
 has no vocals, and that it resolves to a clean ending at the very end. Knowing the BPM is what
 makes `music.extend` possible: 16 beats at 95 BPM is four bars, 10.1 s.
+
+## Cutting the take: `silence_db`
+
+`mix.py` cuts the take into lines at its pauses. A pause is any stretch quieter than `silence_db`
+(dBFS) for at least 0.12 s. Set it at the top level of `ad.json`; it defaults to `-40`.
+
+```json
+"silence_db": -35
+```
+
+A soft, breathy voice (Kuya Jerry on `eleven_multilingual_v2`, CravingsPH films, 2026-12-01) keeps
+room tone above -40 dB between lines, so `mix.py` stops with "No pause found". Raise it to `-35`.
+Go no higher than about `-30`, or quiet syllables inside a line start to count as pauses.

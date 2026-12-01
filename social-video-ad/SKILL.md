@@ -67,6 +67,8 @@ under the voice, mastered to -14 LUFS. It is free and takes seconds.
 
 Done when it prints every line with `room` ≥ 0 and exits 0. On an overlap, move that line's `at`,
 shorten the line, or retake it.
+If it stops with "No pause found" on a soft voice, set `"silence_db": -35` in `ad.json`
+(`references/voiceover.md`).
 
 ### 6. Cards and render
 
