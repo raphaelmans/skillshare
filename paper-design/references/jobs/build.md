@@ -9,7 +9,7 @@ Confirm Paper Approval and that Paper and the tickets agree, then Relay to `/imp
 
 ## Needs
 
-A Ready Spec and a Paper link. An implementation Relay also needs linked delivery tickets and Paper Approval.
+A Ready Spec and Paper Target(s). An implementation Relay also needs linked delivery tickets and Paper Approval.
 
 ## Steps
 

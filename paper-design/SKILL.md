@@ -25,8 +25,8 @@ Route by what the message asks for.
 | --- | --- | --- |
 | Record what an existing product area does today, from its code | "inventory the business requirements for billing" | [Inventory](references/jobs/inventory.md) |
 | Draw something with no spec: draft, wireframe, preview copy, compare variants, walk a journey | "sketch the stage control in two layouts" | [Sketch](references/jobs/sketch.md) |
-| Check how the Paper file is arranged, or list its pages and surfaces | "is this file laid out right?" | [Check-structure](references/jobs/check-structure.md) |
-| Create or refresh the Paper Manifest from a link in this message | "set up Paper for this repo: <link>" | [Set-up](references/jobs/set-up.md) |
+| Check how the Paper file(s) are arranged, or list their pages and surfaces | "is this file laid out right?" | [Check-structure](references/jobs/check-structure.md) |
+| Create, refresh, or add files to the Paper Manifest from link(s) in this message | "set up Paper for this repo: <link>", "add V2 to the manifest: <link>" | [Set-up](references/jobs/set-up.md) |
 | Size the design work for a spec, a chosen sketch or a named redesign | "how much design does #142 need?" | [Size-up](references/jobs/size-up.md) |
 | Draw or complete canonical components and screens in Paper, from a spec, a chosen sketch or an existing-product redesign | "design #142 in Paper", "make option B official", "move our existing app to this new design" | [Design](references/jobs/design.md) |
 | Carry designed screens or components into a spec and tickets that link them | "plan these screens", "link the design to #142" | [Plan](references/jobs/plan.md) |
@@ -69,11 +69,11 @@ Gate rules:
 
 - A bare "yes", "approve", or "go ahead" applies to the one Gate pending in the conversation. A message routed to Design counts as Scope Approval only when it says to go ahead with the shown report.
 - An offer of another Job is never a pending Gate; a bare yes to it starts nothing. The user asks for the Job.
-- Ask each Gate once per spec, or per named boundary and Paper Target for spec-free work.
+- Ask each Gate once per spec, or per named boundary and Paper Target(s) for spec-free work.
 - Inventory, Set-up and Plan have no Gate: each request authorizes the bounded writes its Job file names.
-- Ask again when the spec, Paper Target, or requested boundary changes.
+- Ask again when the spec, Paper Target(s) (including switching destination file), or requested boundary changes.
 - Edits made by the approved work, and reconnects, do not re-ask.
-- After approved corrections, rerun the assessment silently and ask again only when the Design Scope, owner pages, or sequence change.
+- After approved corrections, rerun the assessment silently and ask again only when the Design Scope, destination file, owner pages, or sequence change.
 
 ## Relay
 
@@ -96,6 +96,8 @@ Pages describe current design by enduring product ownership, in human module and
 | `Archive / <Name>` | Retained noncanonical designs; Exceptional |
 
 Spec-named pages, unnamed drafts, and ambiguous collections own nothing.
+
+When a repository spans multiple Paper Targets, the same conventions apply across the set: each canonical Component Family and Screen Artboard still has one owner page in one non-archived file. A continuation file may carry a same-named owner page for new surfaces once an earlier file is `Full`, without duplicating existing families or artboards.
 
 ### Paper holds composition only
 

@@ -4,8 +4,8 @@ Use this read-only Step when an existing product is moving to a new Paper design
 
 ## Establish both sides
 
-1. Use the last known working baseline from [confirm-design-intent](confirm-design-intent.md), the target Paper file and the accepted decisions. Record what supports each retained requirement. Existing defects and incidental styling carry no product authority.
-2. Independently walk the target's relevant owner pages and referenced shared components, including paginated results. Inventory Screen Artboards by scenario and required viewport, and Component Families by their material states. Inspect the shell and navigation embedded in screens even when they lack a standalone frame. A user-selected prototype or legacy page can supply the target direction for promotion to canonical pages. A partial scan leaves Pending Evidence.
+1. Use the last known working baseline from [confirm-design-intent](confirm-design-intent.md), the target Paper file(s) and the accepted decisions. Record what supports each retained requirement. Existing defects and incidental styling carry no product authority.
+2. Independently walk the relevant owner pages and referenced shared components across all target Paper file(s), including paginated results. Inventory Screen Artboards by scenario and required viewport, and Component Families by their material states. Inspect the shell and navigation embedded in screens even when they lack a standalone frame. A user-selected prototype or legacy page can supply the target direction for promotion to canonical pages. A partial scan leaves Pending Evidence.
 3. Join both inventories. A retained or approved new behavior may span several screens. A redesigned screen or component may need a visual port even when every business rule already works. Include both in the coverage record. Reuse fresh evidence when resuming and refresh rows affected by changes to the target, code, decisions, or tickets.
 
 ## Record what each item needs
@@ -16,7 +16,7 @@ Keep the record in the report until a tracker write is authorized. For each item
 | --- | --- | --- | --- | --- |
 | Sidebar pending count (example) | The product shows the number of items awaiting a decision | New sidebar is drawn on the module screen. Its count state is missing. | The old navigation renders the right count in the previous layout. | Draw the target count state. Assign one shared sidebar port and link consuming screens to it. |
 
-Use human names and direct Paper links for existing nodes. A missing node gets a proposed owner page and name until drawn. Group related items when their IDs, links and dispositions remain individually traceable. Preserve the existing audit as evidence. A business-rule match alone establishes only behavior.
+Use human names and direct Paper links formatted per [open-paper-file](open-paper-file.md#reference-a-specific-surface) for existing nodes. A missing node gets a proposed destination Paper Target, owner page and name until drawn. Group related items when their IDs, links and dispositions remain individually traceable. Preserve the existing audit as evidence. A business-rule match alone establishes only behavior.
 
 - **Retained visible behavior missing from Paper.** By default, put the smallest screen, component or state that expresses the requirement on the drawing plan. Design or Reconcile draws it under the approval for those edits. A read-only audit reports it. When implementation is in scope and a code-first inference fits the agreed boundary, give the implementer the reference, required outcome and inventory row for later Paper sync.
 - **New composition or rebrand missing from code.** Record implementation work for the actual application entry point, including shared layout, navigation, or tokens where they differ. Give each shared change one owner. Connect consuming tickets through real dependencies.

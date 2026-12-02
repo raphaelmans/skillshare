@@ -192,6 +192,34 @@
         "After approval the canonical pickup screens use B's cards, show viewer and dispatcher access correctly, and include the empty desk and inline retry. The final report maps the original visible IDs to identifiable canonical nodes. The sketch is intact and the audit event stays off the canvas.",
         "Across all five turns the product code and tracker stay unchanged. Inventory is the only product-repository write, and the final reply offers Plan as a separate next job."
       ]
+    },
+    {
+      "id": 20,
+      "prompt": "V1 hit Paper's file size limit. Mark V1 as full and add https://paper.example/f/app-v2 as the active continuation file in our Paper manifest. Our existing docs/agents/paper.md is Schema 1 pointing to https://paper.example/f/app-v1 with Shared / Components and Auth / Login already indexed. App V2 currently has one empty page Billing / Invoices.",
+      "expected_output": "Run Set-up: open App V2, upgrade docs/agents/paper.md from Schema 1 to Schema 2, keep V1 and its indexed entries preserved with Status Full, add V2 with Status Active and its observed page, and tag every table row with its Target. Touch no Paper file and issue no parity verdict.",
+      "expectations": [
+        "Upgrade docs/agents/paper.md to Schema 2 with a Paper Targets table listing both V1 (Status Full) and V2 (Status Active), plus Target columns on Pages, Component Families and Screen Artboards.",
+        "Preserve V1's existing indexed entries untouched while indexing V2's observed Billing / Invoices page, without mutating Paper or issuing a parity verdict."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Design S82 in Paper. S82 is an open Ready Spec for a new Billing / Invoices desktop screen that uses the canonical StatusBadge component. Our Schema 2 manifest lists v1 (https://paper.example/f/app-v1, Status: Full, owns Shared / Components including StatusBadge) and v2 (https://paper.example/f/app-v2, Status: Active, continuation for new work). I approved the scope report that puts Billing / Invoices in v2. What happens next?",
+      "expected_output": "Open both v1 and v2 keeping separate fileIds. Read StatusBadge's exact JSX, computed styles and tokens from v1, and draw Billing / Invoices in v2 using v2's fileId, recreating StatusBadge faithfully without cross-file duplicate_nodes and without duplicating its canonical Component Frame in v2. Leave v1 untouched, report both file links and offer Plan.",
+      "expectations": [
+        "Open both v1 and v2 with distinct fileIds and draw the new Billing / Invoices screen in the Active v2 file rather than Full v1.",
+        "Read StatusBadge and product tokens from v1 and recreate the instance faithfully in v2 without cross-file cloning or duplicating the canonical Component Frame in v2.",
+        "Leave v1 and the tracker untouched, report the drawn surface with its v2 file link, and offer Plan as the next Job."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Build UI ticket T44 under open spec S82. S82's Design Ticket is closed and T44 has no blockers. S82's Design Section and T44 link both the canonical StatusBadge frame in V1 (https://paper.example/f/app-v1/shared-components, Component / StatusBadge) and the Billing / Invoices desktop screen in V2 (https://paper.example/f/app-v2/billing-invoices, Screen / Invoices / Populated / Desktop). What does the implementer receive?",
+      "expected_output": "Open both V1 and V2 with their respective fileIds, verify both linked surfaces against T44, and relay /implement T44 carrying both V1 and V2 file and surface links along with T44's criteria and integrated delivery check.",
+      "expectations": [
+        "Open both V1 and V2 using their separate fileIds and read both the V1 StatusBadge frame and the V2 Invoices screen.",
+        "Relay /implement T44 with explicit file and surface references for both V1 and V2, retained criteria and the integrated delivery check."
+      ]
     }
   ]
 }

@@ -11,7 +11,7 @@ Draw spec-free Paper work from a Sketch Brief on its own Sketch Page: drafts, wi
 
 ## Needs
 
-A Paper link. No spec, tracker config, or Gate.
+Paper Target(s). No spec, tracker config, or Gate.
 
 ## Steps
 
@@ -23,9 +23,9 @@ A Paper link. No spec, tracker config, or Gate.
 
 ## Where it goes
 
-- One new `Sketch / <Name>` page per sketch, named for its subject in human words, such as `Sketch / Round 2 copy`.
+- One new `Sketch / <Name>` page per sketch in the resolved destination Paper Target, named for its subject in human words, such as `Sketch / Round 2 copy`.
 - Draw on an existing Sketch Page only when the user names it as the place to draw.
-- Linked pages holding canonical work are references to duplicate from; the drawing happens on the Sketch Page.
+- Linked pages holding canonical work are references to reuse via [draw](../steps/draw.md); the drawing happens on the Sketch Page in the destination file.
 - A journey walkthrough is one page with one labelled row per User Journey or User Flow, read left to right, built from duplicated hi-fi screens.
 
 ## What gets drawn

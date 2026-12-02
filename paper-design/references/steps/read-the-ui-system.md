@@ -22,7 +22,7 @@ Audit each affected application or package on its own; in a monorepo, one worksp
      - Prefer, in order: existing domain components and wrappers, installed components, compositions of installed primitives, then an approved registry addition or justified custom component.
    - **Compatible but unconfigured:** report shadcn as an optional opportunity only.
    - **Not applicable:** use the workspace's own component system.
-4. Resolve fonts and tokens under the authority above. Where the target gives no new direction, reuse the established system. When the repository lacks a visual system, use a coherent existing Paper token system.
+4. Resolve fonts and tokens under the authority above. Where the target gives no new direction, reuse the established system. When the repository lacks a visual system, use a coherent existing Paper token system (carrying tokens forward from an earlier Paper Target when a continuation file has none yet).
 
 Reuse the result across Steps while the workspace config, dependencies, and component inventory are unchanged. Component availability suggests reuse and never weakens an explicit requirement. This audit authorizes no `shadcn init`, registry additions, dependency changes, or code edits.
 

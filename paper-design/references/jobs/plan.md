@@ -12,7 +12,7 @@ Carry designed Paper surfaces into a Spec and Tickets that link them, so Build a
 
 ## Needs
 
-A Paper link and the chosen surfaces, Sketch Page, Spec or redesign boundary. Tracker config for every branch that reaches the tracker.
+Paper Target(s) and the chosen surfaces, Sketch Page, Spec or redesign boundary. Tracker config for every branch that reaches the tracker.
 
 Asking for Plan on a Spec authorizes [link-design](../steps/link-design.md)'s writes on that Spec: its Design Section, its UI Tickets' design instructions and criteria, and its Design Ticket. Changes to the Spec's requirements go through Reconcile.
 
@@ -47,7 +47,7 @@ A Sketch is not canonical. Recommend Design first so the chosen nodes are copied
 
 ## Ends with
 
-A Relay or the link-design report. For a Relay, leave in the conversation: the Paper file link, each surface with its link, what it shows, its states, the real copy, the components used, the UI-system classification, the Requirements Inventory IDs it covers, and the open questions. Then name exactly one command:
+A Relay or the link-design report. For a Relay, leave in the conversation: the Paper file link(s), each surface with its file and surface link, what it shows, its states, the real copy, the components used, the UI-system classification, the Requirements Inventory IDs it covers, and the open questions. Then name exactly one command:
 
 - `/to-spec` when no Spec covers the work. A multi-session delivery with no Spec starts here too.
 - `/implement` for the single-session branch, once Paper-first decisions are settled. Pass the reference links, baseline criteria and any code-first inferences. Instruct the implementer to [check the delivery revision](../steps/check-agreement.md#retained-behavior-at-delivery) and record the findings in the inventory or handover.
