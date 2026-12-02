@@ -4,7 +4,7 @@ Use the prompt to identify what a person needs to do and what the owner wants to
 
 **With Wayfinder**, propose that path as the **Destination**. Once confirmed, ticket only decisions needed to reach it. Put deferred work in **Out of scope**. For a rep capturing a lead during a call, saving one lead is enough. Bulk import can wait. In **Notes**, point to the repo's `mvp.md` while its MVP scope section exists. For a map-only request, name `mvp-scope` there.
 
-**With Chief of Product**, recommend the v1 journey and carry it into the implementer handoff. State what the user can do and what can wait. Under MVP scope, **Decide, don't ask** below governs which mandate questions escalate; production releases, real spend above a small capped test budget, and deleting real data stay reserved.
+**With Chief of Product**, recommend the v1 journey and carry it into the implementer handoff. State what the user can do and what can wait. Under MVP scope, **Decide, don't ask** below governs which mandate questions escalate.
 
 For a planning request, deliver the revised scope in the current map or recommendation.
 

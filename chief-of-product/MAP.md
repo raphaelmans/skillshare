@@ -21,7 +21,7 @@ Done when the owner has confirmed the Destination with the need written in it, t
 
 ## 2. Settle the frontier
 
-Give every frontier ticket its own subagent with a fresh context window. Run up to 5 concurrently unless the owner specifies otherwise; one that writes files works in its own worktree. Tell each one it is dispatched by this skill, and hand it context pointers to the map, its ticket, the mandate and this skill.
+Give every frontier ticket its own subagent with a fresh context window. Run them concurrently within the concurrency limit in `t3-orchestration` unless the owner specifies otherwise; one that writes files works in its own worktree. Tell each one it is dispatched by this skill, and hand it context pointers to the map, its ticket, the mandate and this skill.
 
 Each subagent works its ticket as wayfinder's **Work through the map** says (claim, resolve by type, comment, close, create and wire new tickets), answering as the CPO where wayfinder waits for the human:
 
@@ -53,7 +53,7 @@ Done when every new settlement has been read and every finding is reopened.
 
 ## 4. Sit down with the owner
 
-When anything is reserved, run one `grilling` sitting over the reserved questions on the map, most consequential first, and let it run its rounds until the owner confirms. Under MVP scope, apply the three-question cap from `SKILL.md` and bring only decisions that block this build or cannot be undone, each with a recommendation. Mark each question one-way or two-way, so a bulk yes is read as covering the two-way ones and each one-way door gets its own answer. Comment each answer on its ticket as an **Owner decision**, then unassign the ticket so step 2 finishes it. Where the answer settles a disagreement between two written sources, amend the one that lost, so the question stays answered.
+When anything is reserved, run one `grilling` sitting over the reserved questions on the map, most consequential first, and let it run its rounds until the owner confirms. Under MVP scope, apply **Decide, don't ask** from the scope reference. Mark each question one-way or two-way, so a bulk yes is read as covering the two-way ones and each one-way door gets its own answer. Comment each answer on its ticket as an **Owner decision**, then unassign the ticket so step 2 finishes it. Where the answer settles a disagreement between two written sources, amend the one that lost, so the question stays answered.
 
 Repeat steps 2 to 4 until the map is clear.
 
