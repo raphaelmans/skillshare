@@ -21,15 +21,15 @@ Done when the owner has confirmed the Destination with the need written in it, t
 
 ## 2. Settle the frontier
 
-Give every frontier ticket its own subagent with a fresh context window. Run them concurrently; one that writes files works in its own worktree. Tell each one it is dispatched by this skill, and hand it context pointers to the map, its ticket, the mandate and this skill.
+Give every frontier ticket its own subagent with a fresh context window. Run up to 5 concurrently unless the owner specifies otherwise; one that writes files works in its own worktree. Tell each one it is dispatched by this skill, and hand it context pointers to the map, its ticket, the mandate and this skill.
 
 Each subagent works its ticket as wayfinder's **Work through the map** says (claim, resolve by type, comment, close, create and wire new tickets), answering as the CPO where wayfinder waits for the human:
 
-- **Grilling**: draft the round in the `grilling` format, facts looked up, a recommended answer on every question. A comment on the ticket that opens with **Owner decision** is binding: build on it and leave it unasked. Answer every other question from the written sources. Where two of them disagree, the question is reserved. Where none speaks, your recommendation stands and the settlement is shaky. Report the glossary terms and ADRs the answers call for, and write none.
+- **Grilling**: draft the round in the `grilling` format, facts looked up, a recommended answer on every question. A comment on the ticket that opens with **Owner decision** is binding: build on it and leave it unasked. Answer every other question from the written sources. Where two of them disagree, the question is reserved. Where none speaks, your recommendation stands as a **default settlement**. Report the glossary terms and ADRs the answers call for, and write none.
 - **Prototype**: build the artifact, choose among its variants the same way, and link it.
 - **Task**: do it where an agent can. A step only a human can take is reserved.
 
-A resolution comment opens with **CPO settlement** and gives: what is built, in the glossary's words; what is deliberately left out; and the rule it rests on, quoted from its source, or **shaky**. A ticket holding a reserved question stays open and assigned, and its comment opens with **Reserved**: what is settled so far, then each question that waits, with a recommended answer.
+A resolution comment opens with **CPO settlement** and gives: what is built, in the glossary's words; what is deliberately left out; and the rule it rests on, quoted from its source, or **default settlement**. A ticket holding a reserved question stays open and assigned, and its comment opens with **Reserved**: what is settled so far, then each question that waits, with a recommended answer.
 
 Subagents report; you alone write the map body, so concurrent tickets cannot overwrite each other. From each report: append the context pointer to **Decisions so far**, its kind in front (`Owner decision:` when the owner answered any part of the ticket, else `CPO settlement:`); clear graduated fog; record out-of-scope rulings; update the tickets the answer invalidates. Hold the glossary terms and ADRs it proposes until step 3. When a subagent ends without a report, unassign its ticket and dispatch it again. Fog that waits on no ticket is yours to turn into tickets.
 
@@ -42,10 +42,10 @@ Dispatch one reviewer subagent with a fresh context window and pointers to the m
 - settled a one-way door, or guessed a fact only the owner holds;
 - contradicts a written source, or settles a question on which two of them disagree;
 - contradicts another settlement;
-- rests on no source and is not marked shaky;
+- rests on no source and is not marked as a default settlement;
 - leaves the map's need untrue for a person who starts from one of the journey's entry points.
 
-A settlement that only lacks its shaky mark gets the mark in place. Of two settlements that contradict each other, reopen the later one. For every other finding, reopen the ticket, strike its line from **Decisions so far** and undo what its report changed on the map. Mark it **Reserved** when the finding is a one-way door, an owner's fact or a disagreement between sources, or when this is the ticket's second finding; otherwise unassign it with the finding as a comment, so step 2 settles it again.
+A settlement that only lacks its default-settlement mark gets the mark in place. Of two settlements that contradict each other, reopen the later one. For every other finding, reopen the ticket, strike its line from **Decisions so far** and undo what its report changed on the map. Mark it **Reserved** when the finding is a one-way door, an owner's fact or a disagreement between sources, or when this is the ticket's second finding; otherwise unassign it with the finding as a comment, so step 2 settles it again.
 
 Then write the glossary terms and ADRs the surviving settlements proposed, and commit them to the branch the build will start from.
 
@@ -53,7 +53,7 @@ Done when every new settlement has been read and every finding is reopened.
 
 ## 4. Sit down with the owner
 
-When anything is reserved, run one `grilling` sitting over every reserved question on the map, most consequential first, and let it run its rounds until the owner confirms. Mark each question one-way or two-way, so a bulk yes is read as covering the two-way ones and each one-way door gets its own answer. Comment each answer on its ticket as an **Owner decision**, then unassign the ticket so step 2 finishes it. Where the answer settles a disagreement between two written sources, amend the one that lost, so the question stays answered.
+When anything is reserved, run one `grilling` sitting over the reserved questions on the map, most consequential first, and let it run its rounds until the owner confirms. Under MVP scope, apply the three-question cap from `SKILL.md` and bring only decisions that block this build or cannot be undone, each with a recommendation. Mark each question one-way or two-way, so a bulk yes is read as covering the two-way ones and each one-way door gets its own answer. Comment each answer on its ticket as an **Owner decision**, then unassign the ticket so step 2 finishes it. Where the answer settles a disagreement between two written sources, amend the one that lost, so the question stays answered.
 
 Repeat steps 2 to 4 until the map is clear.
 

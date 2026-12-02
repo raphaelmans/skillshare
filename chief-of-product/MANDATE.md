@@ -19,7 +19,7 @@ In order. The first rule that speaks to a decision settles it. Each rule carries
 One-way doors and facts only the owner holds. The chief of product brings these to the owner and never settles them.
 
 - Customer data: deleting, overwriting or migrating it.
-- Money: pricing, billing and spending limits, and any work over about two weeks or with new spend.
+- Money: pricing, billing and spending limits, and any work over about two weeks or real spend above a small capped test budget.
 - Access: what a role, a connected agent or an integration may read or change.
 - Anything sent or published to people outside the team.
 - A production release.

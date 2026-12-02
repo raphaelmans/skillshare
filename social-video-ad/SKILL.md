@@ -40,8 +40,8 @@ Start a Hyperframes project (`references/cards.md`) and copy `assets/ad.example.
 `ad.json`. Write one line per shot, following `references/voiceover.md`. Set each `at` on the
 **final** timeline: footage time plus the opening card's length.
 
-Show the user the script as a table (time, shot, line) before spending credits.
-Done when `vo.py --dry-run` shows the cost fits the credits left.
+Show the user the script as a table (time, shot, line) and wait for their yes before spending ElevenLabs credits (unless they already authorized generation).
+Done when `vo.py --dry-run` shows the cost fits the credits left and generation is authorized.
 
 ### 3. Voice
 
@@ -95,11 +95,7 @@ worth a listen: any retake, and the line with the brand name.
 
 ### 8. File the post in Notion
 
-When the user wants the post tracked, route through their Chief of Staff (`notion-me` skill). The
-post is one row in the **Content** database, Status Drafting, holding: the brief, the script
-table, captions per platform, a storyboard image (`scripts/storyboard.sh`), the master file's
-path, open decisions and a version log. Captions carry only the offer the user confirmed for this
-creative. Posting or boosting needs the user's approval.
+When the user wants the post tracked, route through their Chief of Staff (`notion-me` skill) and follow the live owner and destination (typically one row in the **Content** database, Status Drafting, under the CMO). Include: the brief, the script table, captions per platform, a storyboard image (`scripts/storyboard.sh`), the master file's path, open decisions and a version log. Captions carry only the offer confirmed in the project's canonical hub for this creative. Posting or boosting needs explicit, version-scoped user approval.
 
 ### 9. Log the run
 
