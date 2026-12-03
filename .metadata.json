@@ -486,6 +486,22 @@
         "SKILL.md": "sha256:c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
       }
     },
+    "fix-layout-shift": {
+      "source": "https://github.com/emilkowalski/skills/skills/fix-layout-shift",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T23:29:36.023369+08:00",
+      "repo_url": "https://github.com/emilkowalski/skills.git",
+      "subdir": "skills/fix-layout-shift",
+      "version": "f2a50de",
+      "tree_hash": "baab44b7bdb40f6d551fc18e08ccaf787809a932",
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "file_hashes": {
+        "CATALOG.md": "sha256:f283431a0660940023155c79b1d09257567083a3ad64cc8be68e98d2972ffd05",
+        "SKILL.md": "sha256:939dfd9f3e2d125a86b4f299f645efd1440354c9dc589eaa48d98e898ceb24ad",
+        "Untitled": "sha256:3bd7fd80e776ddeffda3bac5d13e5ccb5299903160db170d194fd1f91b334bbb",
+        "scripts/shifts.cjs": "sha256:f5a383124a130185b79d686b4bb478921a7a60e1b443696b23fa836ec488d187"
+      }
+    },
     "grill-me": {
       "source": "github.com/mattpocock/skills/skills/productivity/grill-me",
       "type": "github-subdir",
@@ -2880,6 +2896,20 @@
         "references/troubleshooting.md": "sha256:aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a"
       }
     },
+    "reframe": {
+      "source": "https://github.com/cursor/plugins/tree/main/pstack/skills/reframe",
+      "type": "github-subdir",
+      "branch": "main",
+      "installed_at": "2026-12-01T02:57:18.85888+08:00",
+      "repo_url": "https://github.com/cursor/plugins.git",
+      "subdir": "pstack/skills/reframe",
+      "version": "75a9d08",
+      "tree_hash": "69c91262372cacf9182c0434077c4b8c844a9ebf",
+      "commit": "75a9d08606d83de691b987e689dbb23f083fced8",
+      "file_hashes": {
+        "SKILL.md": "sha256:1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3"
+      }
+    },
     "research": {
       "source": "github.com/mattpocock/skills/skills/engineering/research",
       "type": "github-subdir",
@@ -4468,6 +4498,9 @@
     ],
     "emilkowalski/remove-animations": [
       "380b64702330302c8574c7c4b799ab5b41ef4d858bf1532aac7798cbe621094d"
+    ],
+    "fix-layout-shift": [
+      "e7ef8beaf4bfab7c481d0f5b5098516f505849cd8cf85dca68319c6cfce0939d"
     ],
     "makerskills/radar": [
       "a5a9541c884dcfb6454f731d980381b4c39c48da5b0a6fb6c784428e974be32c"
