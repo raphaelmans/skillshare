@@ -12,7 +12,7 @@ Use the operations in `docs/agents/issue-tracker.md` for every write.
 
 Write or refresh one `## Design` section on the Spec, linking canonical surfaces on their owner pages:
 
-- The Paper file link and links to the owner pages or frames for this Spec
+- The Paper Target link(s) (with each target's label or role) and links to the owner pages or frames for this Spec
 - The Design Scope level ([GLOSSARY.md](../../GLOSSARY.md))
 
 For a redesign, add its named boundary and the coverage record from [map-redesign-coverage](map-redesign-coverage.md), or link to the existing durable record. Carry forward its requirement IDs. If the audit only compares business rules, keep that evidence and add the missing design-to-code and ticket mappings here. For large specs, group the rows or links by module. Update entries in place as proposed work gets real node links and ticket IDs. Keep the rest of the Spec body as it was.
@@ -29,7 +29,7 @@ Leave non-UI Tickets unchanged. When no Tickets exist yet, persist the Design Se
 
 ## Design Ticket
 
-When the Spec has UI Tickets, reuse its "Design in Paper" sub-issue or create it with the human-in-the-loop role from `docs/agents/triage-labels.md`. Ensure every UI Ticket, including newly added ones, has this blocking edge. Its body holds the Paper file link, the Design Section's links, and one line saying a human closes it to approve the design. Leave non-UI Tickets unblocked.
+When the Spec has UI Tickets, reuse its "Design in Paper" sub-issue or create it with the human-in-the-loop role from `docs/agents/triage-labels.md`. Ensure every UI Ticket, including newly added ones, has this blocking edge. Its body holds the Paper file link(s), the Design Section's links across every involved file, and one line saying a human closes it to approve the design. Leave non-UI Tickets unblocked.
 
 Never close or reopen it yourself; that is the user's approval.
 

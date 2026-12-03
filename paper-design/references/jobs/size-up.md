@@ -12,7 +12,7 @@ Design and Reconcile run the same assessment themselves; this Job is for asking 
 
 ## Needs
 
-A Paper link and one of: a Ready Spec, a chosen Sketch, or a named redesign boundary with evidence of existing behavior. The area's Requirements Inventory is that evidence when one exists; closed specs can add to it.
+Paper Target(s) and one of: a Ready Spec, a chosen Sketch, or a named redesign boundary with evidence of existing behavior. The area's Requirements Inventory is that evidence when one exists; closed specs can add to it.
 
 ## Steps
 

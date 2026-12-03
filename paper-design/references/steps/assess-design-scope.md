@@ -18,7 +18,7 @@ Start at the lowest Design Scope level ([GLOSSARY.md](../../GLOSSARY.md)) and es
 
 ## Plan
 
-- **Page Ownership Plan:** the owner page for each family and artboard, by the Page arrangement table in [SKILL.md](../../SKILL.md), in human product names. Sketch and Archive pages are sources to copy from, never owners.
+- **Page Ownership Plan:** the destination Paper Target (per [open-paper-file](open-paper-file.md#resolve-the-write-target)) and owner page for each family and artboard, by the Page arrangement table in [SKILL.md](../../SKILL.md), in human product names. Sketch and Archive pages are sources to copy from, never owners.
 - **Sequence:** shared foundations, primary journeys and happy paths, branch paths, exceptions, edge cases; components before the screens that consume them.
 - **Approved surfaces:** if the work would change a signed-off design, identify the affected surfaces and ask the user to reopen its closed Design Ticket before editing them.
 - **Possible drift:** from Spec and repository evidence alone, list existing families, artboards, flows, and viewports that may now be stale, and say that asking for Reconcile will audit them.

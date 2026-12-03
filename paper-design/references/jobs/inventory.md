@@ -37,7 +37,7 @@ When the area's edge is unclear, ask one question naming the candidate routes or
 
 Defects and incidental styling carry no product authority. List a suspected defect under Open questions with its evidence. Close the file with Unscanned parts of the boundary and Open questions.
 
-The same file is the area's design inventory. Later Jobs add the target Paper surface for each row and any Paper sync pending entries to it.
+The same file is the area's design inventory (supporting 1 repository to N Paper Targets). Later Jobs record each row's owning Paper Target, target surface reference, and any Paper sync pending entries here.
 
 ## Ends with
 

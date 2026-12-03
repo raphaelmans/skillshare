@@ -11,7 +11,7 @@ Check a spec, Paper, and the existing code against each other and report where t
 
 ## Needs
 
-A Paper link and identifiable requirements for the comparison. An open or closed Spec can supply them. A redesign comparison can use the named product baseline and target file before a migration Spec exists. Mark any requirement whose evidence is insufficient as unverified.
+Paper Target(s) and identifiable requirements for the comparison. An open or closed Spec can supply them. A redesign comparison can use the named product baseline and target file(s) before a migration Spec exists. Mark any requirement whose evidence is insufficient as unverified.
 
 ## Steps
 

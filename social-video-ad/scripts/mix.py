@@ -5,16 +5,18 @@
 
 Costs no credits and takes seconds, so rerun it after any timing change.
 Exits 1 if a line runs into the next line's start or past the end of the film.
+Optional "silence_db" in ad.json (default -40) sets the level counted as a pause; soft voices need -35.
 """
 import json, re, subprocess, sys
 from _el import load, dur
 
 cfg, A = load(sys.argv[1])
 lines = cfg["lines"]
+SILENCE_DB = float(cfg.get("silence_db", -40))  # pauses quieter than this are where lines are cut
 run = lambda *a: subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", *a], check=True)
 
 def silences(p):
-    log = subprocess.run(["ffmpeg", "-nostdin", "-i", str(p), "-af", "silencedetect=noise=-40dB:d=0.12", "-f", "null", "-"],
+    log = subprocess.run(["ffmpeg", "-nostdin", "-i", str(p), "-af", f"silencedetect=noise={SILENCE_DB:g}dB:d=0.12", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", log)]
     en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
@@ -40,7 +42,8 @@ def pause(prev_end, next_start):
     c = [(s, e) for s, e in SIL if e > prev_end - 0.35 and s < next_start + 0.35]
     if not c:
         sys.exit(f"No pause found in the take between {prev_end:.2f}s and {next_start:.2f}s. "
-                 "Redo one of the two lines with vo.py --line, or end the earlier line with a full stop.")
+                 "Redo one of the two lines with vo.py --line, end the earlier line with a full stop, "
+                 "or for a soft voice raise \"silence_db\" in ad.json (e.g. -35).")
     return max(c, key=lambda g: g[1] - g[0])
 
 cuts = []  # cuts[n] = (end of line n, start of line n+1) in the take

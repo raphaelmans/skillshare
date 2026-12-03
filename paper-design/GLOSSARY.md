@@ -1,6 +1,6 @@
 # Paper Design
 
-This context names the Jobs, specs, Paper surfaces, approvals, and evidence paper-design uses to carry product UI between a Paper file, a spec on the configured issue tracker, and the code. Specs and tickets live wherever `/setup-matt-pocock-skills` configured the tracker; no term below names a particular tracker.
+This context names the Jobs, specs, Paper surfaces, approvals, and evidence paper-design uses to carry product UI between one or more Paper files, a spec on the configured issue tracker, and the code. Specs and tickets live wherever `/setup-matt-pocock-skills` configured the tracker; no term below names a particular tracker.
 
 ## Language
 
@@ -35,7 +35,7 @@ The Job that draws a Sketch from a Sketch Brief, with no Spec.
 _Avoid_: Explore, draft slice
 
 **Check-structure**:
-The read-only Job that audits the Paper file's page arrangement.
+The read-only Job that audits one or more Paper files' page arrangement and cross-file canonical ownership.
 _Avoid_: Lint, audit, cleanup
 
 **Set-up**:
@@ -115,13 +115,13 @@ The Gate that lets Reconcile make the edits its Reconcile Plan named.
 _Avoid_: Sync Approval, audit approval, code authorization
 
 **Paper Approval**:
-The Gate given by closing a Spec's Design Ticket: approval of one Paper Target as the intended composition.
+The Gate given by closing a Spec's Design Ticket: approval of the referenced Paper surfaces in their resolved Paper Target(s) as the intended composition.
 _Avoid_: Scope Approval, build intent, active-canvas approval
 
 ### Paper surfaces
 
 **Paper Target**:
-The Paper file identified by the current request, its referenced tracker or inventory record, related conversation, or one unambiguous Paper Manifest fallback.
+A Paper file identified by the current request, its referenced tracker or inventory record, related conversation, or the Paper Manifest. A project or Job may span multiple Paper Targets (such as V1, V2, V3 when a file reaches a size limit or is split by product area); every write still targets one explicit destination file.
 _Avoid_: Active file, current canvas, recent file
 
 **Component Family**:
@@ -171,7 +171,7 @@ _Avoid_: Implicit implementation, renaming the Sketch Page
 ### Paper Manifest
 
 **Paper Manifest**:
-The committed `docs/agents/paper.md` record of the Paper Target, current-state page ownership, canonical surface mappings, repository UI-system context, required viewports, and freshness evidence.
+The committed `docs/agents/paper.md` record of the repository's Paper Targets (one or more files with their scope and active, full, or archived status), current-state page ownership, canonical surface mappings, repository UI-system context, required viewports, and freshness evidence.
 _Avoid_: PAPER.md, workspace manifest, specification, audit cache
 
 **Manifest Root**:
@@ -187,7 +187,7 @@ An approved conversion of an existing Paper Manifest whose schema is unsupported
 _Avoid_: Silent rewrite, destructive refresh
 
 **Manifest Entry**:
-A durable mapping from a canonical Paper surface to its owner page and relevant repository evidence.
+A durable mapping from a canonical Paper surface to its Paper Target, owner page, and relevant repository evidence.
 _Avoid_: Requirement, specification, audit finding
 
 **Structural Inventory**:
@@ -209,7 +209,7 @@ _Avoid_: Canonical ID, source of truth, unnamed locator
 ### Requirements Inventory
 
 **Requirements Inventory**:
-The repository record at `docs/agents/design-inventory/<area>.md` of every business requirement one product area implements, each with a stable ID, code evidence at an inspected revision, and a Keep, Change or Retire status the user decides. It also holds the area's target-surface coverage and Paper sync pending entries.
+The repository record at `docs/agents/design-inventory/<area>.md` of every business requirement one product area implements, each with a stable ID, code evidence at an inspected revision, and a Keep, Change or Retire status the user decides. It also holds the area's target-surface coverage (which can span multiple Paper Targets in the same repository) and Paper sync pending entries.
 _Avoid_: Structural Inventory, Spec, audit
 
 ### Scope
@@ -239,7 +239,7 @@ A dependency-aware group of shared components, states, screens, or patterns desi
 _Avoid_: Arbitrary chunk, implementation sprint
 
 **Page Ownership Plan**:
-The planned owner page for each Component Family and Screen Artboard a Spec touches.
+The planned Paper Target and owner page for each Component Family and Screen Artboard a Spec touches.
 _Avoid_: Page list, spec-named pages
 
 ### Findings

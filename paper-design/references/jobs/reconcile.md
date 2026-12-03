@@ -12,11 +12,11 @@ Find where a spec and Paper disagree, decide per Drift Item which side should ch
 
 ## Needs
 
-A Paper link and an open, Ready Spec for spec reconciliation. For code-to-Paper sync of a deferred inference, use the surface's inventory entry, its implemented code and the supplied reference. This path also works after delivery or for a spec-free port.
+Paper Target(s) and an open, Ready Spec for spec reconciliation. For code-to-Paper sync of a deferred inference, use the surface's inventory entry, its implemented code and the supplied reference. This path also works after delivery or for a spec-free port.
 
 ## Sync an inventory entry from code
 
-Open the target with [open-paper-file](../steps/open-paper-file.md). Read the inventory entry, inspect the current code at the named entry point, and check the originating reference and accepted behavior. Show the inferred surface and inventory update in the Reconcile Plan. A conflict with an approved design or business decision needs resolution before drawing. After Reconcile Approval, [draw](../steps/draw.md) the inferred surface, compare the resulting nodes with the implemented surface, then resolve the same inventory entry and link the nodes. Preserve pending evidence if comparison is incomplete. A closed Spec can supply history and stays closed. If its Design Section is the inventory, limit the approved bookkeeping edit to that row.
+Open the target(s) with [open-paper-file](../steps/open-paper-file.md). Read the inventory entry, inspect the current code at the named entry point, and check the originating reference and accepted behavior. Show the inferred surface, its resolved destination Paper Target, and the inventory update in the Reconcile Plan. A conflict with an approved design or business decision needs resolution before drawing. After Reconcile Approval, [draw](../steps/draw.md) the inferred surface, compare the resulting nodes with the implemented surface, then resolve the same inventory entry and link the nodes. Preserve pending evidence if comparison is incomplete. A closed Spec can supply history and stays closed. If its Design Section is the inventory, limit the approved bookkeeping edit to that row.
 
 ## Reconcile a Spec
 
@@ -46,7 +46,7 @@ Show one plan listing each Drift Item with evidence, direction, exact Paper node
 
 Name each edit boundary separately so the approval covers them precisely:
 
-- **Paper edits**
+- **Paper edits** (naming each destination Paper Target)
 - **Spec text edits**
 - **Inventory or tracker edits**: affected coverage entries, Design Section, UI ticket design instructions and acceptance criteria, Design Ticket
 
