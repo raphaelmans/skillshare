@@ -4202,6 +4202,62 @@
         "agents/openai.yaml": "sha256:2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
       }
     },
+    "turborepo": {
+      "source": "github.com/vercel/turborepo/skills/turborepo",
+      "type": "github-subdir",
+      "installed_at": "2026-11-30T16:23:07.005525098+08:00",
+      "repo_url": "https://github.com/vercel/turborepo.git",
+      "subdir": "skills/turborepo",
+      "version": "a014c81",
+      "tree_hash": "a1bae26a81bbc79e6eb14b4e7ec4d36694e6e94a",
+      "commit": "a014c81584144e330419fcae6c7298a3e795ae46",
+      "file_hashes": {
+        "SKILL.md": "sha256:e475e520f1822f0de4ca5fbbfd37906949db67d35b038f2b8a76ef4c95c13c53"
+      }
+    },
+    "vercel-cli": {
+      "source": "github.com/vercel-labs/vercel-plugin/skills/vercel-cli",
+      "type": "github-subdir",
+      "installed_at": "2026-11-30T16:22:53.218376102+08:00",
+      "repo_url": "https://github.com/vercel-labs/vercel-plugin.git",
+      "subdir": "skills/vercel-cli",
+      "version": "8b2c4a6",
+      "tree_hash": "d3ad1acffcf2e5c0fcdc746882d144a31a4261c2",
+      "commit": "8b2c4a6491fd388f63f5ec84e8a9e78def592e4f",
+      "file_hashes": {
+        ".vercel.approvers": "sha256:e7a129bd121dcfc0dcdfc652c5b6cb591b551de60ddafa0f143dd8dde2328fc7",
+        "SKILL.md": "sha256:2bde633ec556e459940aec9bc207269612426213a67689605fd873e8e27ec93a",
+        "command/vercel.md": "sha256:507c784f205f1ada9381dd08c7e9455fa7974da218a21da356ea19b28e775832",
+        "overlay.yaml": "sha256:26bdd6a178a2fdbdac798e93a7717487653ad9a9b0e9a134116cc9ddc1372aa8",
+        "references/advanced.md": "sha256:00666c7150c5d8e09e77221d4a2bdb955d3333ea8d38f224bc382f4cb51383bc",
+        "references/agent-and-ai.md": "sha256:015963f1ecd320f86cb58677bc5ed6adc6ec51295a844dca5940afdd07ccd2f3",
+        "references/bun.md": "sha256:ad009b1eb8da4890f32f482330832e3eb3b33aac7c30ab05c3ce5a546fb0de9f",
+        "references/ci-automation.md": "sha256:c93ac7152a0de55fc8dd000d6c655a71fc9f00c30ec31f98fbc143e1afa3973c",
+        "references/comments.md": "sha256:2bb52fa31b2598853594486b5a7f2b901171f7cc786aaf4bc7f8a96b7c612075",
+        "references/connectors.md": "sha256:858331eaf0d5fc3ce7587e140216e96f7577fc239a1f8df6b42a2bd38945f155",
+        "references/container-registry.md": "sha256:44dd6bcc134126dec2cd6772de09e58182290a5f7282ad6ae99b23eab5006f5a",
+        "references/deployment.md": "sha256:a3778131495136519290b1dea5e1d5a7f59e497910e49e0593105ad3085e636f",
+        "references/domains-and-dns.md": "sha256:120afc2b6d2ba025d5be74a89d88d8b3fc6c1736e4034eeae9d166164e482170",
+        "references/environment-variables.md": "sha256:56d5c915153cbc8a4ee6a44b858b03f5afd74bf3d5e3d0fc9007b20b6cd7e6f0",
+        "references/firewall.md": "sha256:587146cb57561a73f5bde7595aad60408171a326411704e34f9278b5a3e875e8",
+        "references/flags.md": "sha256:e7e9b695d04092e05b0aa2d6afff42ae051ec84d71f403ffa376461dcbe61c7a",
+        "references/getting-started.md": "sha256:24e464d4693e43c2e168dfec10753481a4027714507d0fe4464394aa1639ce67",
+        "references/global-options.md": "sha256:61e986b3498d754f49aba94ac9aaf7e2fd585f03083819ad0a177e0845519b2e",
+        "references/integrations.md": "sha256:1f429646f546ad67c9c45580e0ccd52c7045ef1a77b637e5cdc997397eb6f335",
+        "references/local-development.md": "sha256:c800d24d89201a979fb2d338bcedbcd87e50a8c6724be5c51fff12e3e1a365e4",
+        "references/microfrontends.md": "sha256:bd9dd101ac78035312f72bf363d181723967b00c1485b662af88090c253c33dc",
+        "references/monitoring-and-debugging.md": "sha256:7769f2144e1fbd378241a4d386b9e556884c4254919f1e5e6b3986d8c863d62a",
+        "references/monorepos.md": "sha256:07dad4cbec06980fa9d097dfe7b209fb079c2b4047f935fc4b94147cb95e0eb1",
+        "references/node-backends.md": "sha256:f28175cbd4ddc00473a3d1565819e5069a57fdc186ae4010f2535715c61769cb",
+        "references/platform-ops.md": "sha256:403983b064474a14f81104366c0300e92bc67c7185154af60bdfc29f0fc6fb52",
+        "references/project-infra.md": "sha256:f6c3d2ab23b13b9d5d3ccff05680b97d124971fad075b93a98ddbcf3ca895a30",
+        "references/projects-and-teams.md": "sha256:4be92d2cba1a30bf87e864522527aa90205e60a7b380e098fe0f063e4a0502b3",
+        "references/routing.md": "sha256:56ede41767fc9d6dbd07075d15cddbbbaac50b45825a0995ffb0e580d08997b1",
+        "references/sandbox.md": "sha256:cfad30d79d16ab0e75fbdec15d0fdbbbe106599ee9181a6798b4d184d60b50c5",
+        "references/security.md": "sha256:1a23dc9d5bdf0fd7abbe6bbf43bfbf31fe14770796aed6db5b64b3021f2c4d6a",
+        "references/storage.md": "sha256:e39a8a91b818de4aa79661b39e1396d37aa17dd683920a40c0cbaf584cd3c1bf"
+      }
+    },
     "vercel-cli-with-tokens": {
       "source": "https://github.com/vercel-labs/agent-skills/skills/vercel-cli-with-tokens",
       "type": "github-subdir",
