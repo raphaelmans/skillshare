@@ -1,36 +1,32 @@
 ---
 name: t3-new
-description: Spawn a new T3 Code top-level thread (`thread`) or delegated child worker(s) (`subagent`/`subagents`) in the current worktree (or checkout), using `t3-orchestration` model and effort routing. Use when the user invokes `t3-new` or asks to open/spin off a new thread or subagent(s) here or in the same worktree.
+description: Start T3 Code threads or subagents for assigned tasks in the current checkout, with optional checkout and context overrides.
 ---
 
 # T3 new
 
-Spawn either independent top-level **thread(s)** or delegated **subagent(s)** bound to the current checkout (worktree or project root).
+```text
+t3-new <thread|subagent> [checkout] [context] <assignment>
+```
 
-Use T3 Code MCP tools—not the `t3` CLI (`t3 thread start` only targets the project root or creates a *new* worktree; it cannot bind an existing worktree or spawn subagents). If MCP tools are absent, use the `acp-mcp-call` fallback.
+Default to the **same worktree** and **fresh context**. Give each fresh worker its assignment and only the paths, decisions, and constraints it needs. Choose a thread when the user asks for a separate conversation. Choose a subagent when the user delegates work for this thread to verify and consolidate.
 
-## Shared setup
+Use T3 Code MCP tools (via `acp-mcp-call` when needed). Follow `t3-orchestration` for model and effort selection. For another machine, resolve its `environmentId` with `t3_environment_links` and use it on supported calls.
 
-1. **Pick the kind.**
-   - **`thread` / `threads`**: Independent peer thread(s) in the sidebar. You hand back their `link` and do not wait; they do not report back here.
-   - **`subagent` / `subagents`**: Delegated child worker(s) owned by this thread. They execute the work and report back here for verification and consolidation.
-   - If the user didn't specify which, default to `thread` when they want a separate conversation to drive themselves, and `subagent` when this thread should track and consolidate the result.
-2. **Resolve model and effort.** Read and follow `t3-orchestration` (precedence, Tier × Provider, effort cap, and resolution via `orchestrator_capabilities`). Omit model/option overrides when the resolved choice matches the current thread.
-3. **Compose a self-contained prompt.** Both top-level threads and subagents start with empty conversation history. Carry over the assigned message plus essential context from this thread—file paths, error output, decisions, constraints, or branch state—so they can act immediately.
+## Threads
 
-## Branch: `thread` / `threads`
+| Request | Action |
+| --- | --- |
+| One thread, same worktree | Read `t3_worktree_status`. If attached, pass `workspaceStrategy: { type: "existing_worktree", worktreePath }` to `t3_thread_launch`. At the project root, omit the strategy. |
+| Several threads, same worktree | Pass all assignments to `create_threads`. Each inherits the current checkout. |
+| New worktree | Use `t3_thread_launch` with `workspaceStrategy: { type: "worktree", baseRef, startFromOrigin }`. Honor the requested base. For independent work, use the remote default branch and `startFromOrigin: true` when available. Use a local base for unpublished dependencies or a repository without a remote. |
+| Project root | Call `t3_thread_launch` without a workspace strategy. |
+| Fork context | Call `t3_thread_transfer` with `action: "fork"`, then send the assignment to the returned thread with `t3_thread_send`. A fork inherits the source checkout. If the requested checkout differs, ask which requirement takes priority. |
 
-1. Call `t3_worktree_status` to check whether this thread is attached to a worktree (`attached`, `path`, `branch`).
-2. Launch in the same checkout:
-   - **Single thread:** Call `t3_thread_launch` with a concise `title`, `message`, and resolved `modelSelection` (if different from current). When `attached` is `true`, pass `workspaceStrategy: { type: "existing_worktree", worktreePath: "<path>" }` (omitting `workspaceStrategy` targets the project root, not your worktree). When `attached` is `false`, omit `workspaceStrategy`.
-   - **Multiple threads:** Call `create_threads` (inherits project, branch, and worktree automatically), passing `target` per thread when model/options differ from current.
-   - **Full history needed:** If the user asked to carry over the full conversation history instead of starting fresh, call `t3_thread_transfer` (`action: "fork"`) and then `t3_thread_send`.
-3. Reply with each new thread's `link` verbatim and a one-line summary of its task, model, and checkout/branch. Return immediately without waiting unless asked.
+Return each thread’s verbatim link with its assignment, model, and checkout. Wait only when asked.
 
-## Branch: `subagent` / `subagents`
+## Subagents
 
-1. Choose launcher:
-   - Use the native subagent tool only when the child uses your provider, an offered model, no extra settings, and runs in the foreground.
-   - Otherwise call `delegate_task` (after calling `orchestrator_capabilities` once in this thread), with `isolation: "shared"` (same worktree/checkout) unless the user asked for a separate checkout (`isolation: "worktree"`).
-2. Assign one child per independent task (up to 5 in parallel unless specified otherwise), passing the resolved `target` (`providerInstanceId`, `model`, `options`).
-3. Follow each running delegate's `next` without polling; when children finish, verify and consolidate their results in this thread.
+Use the native foreground subagent tool for a shared checkout when it supports the resolved model and settings under the current provider. Use `delegate_task` for background work, another provider, explicitly requested settings, or a separate checkout. Set its `isolation` to `"shared"` for the current checkout or `"worktree"` for a new one. Fresh context applies to both (use `fork_turns: "none"` with Codex’s native tool).
+
+Call `orchestrator_capabilities` before the first `delegate_task` in the thread and reuse the catalog. Follow each delegate’s `next`, then verify and consolidate the results. The `fork` and `project root` overrides require a top-level thread. If requested for a subagent, explain the constraint before changing ownership.
