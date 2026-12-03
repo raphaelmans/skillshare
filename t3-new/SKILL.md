@@ -1,17 +1,29 @@
 ---
 name: t3-new
-description: Start T3 Code threads or subagents for assigned tasks in the current checkout, with optional checkout and context overrides.
+description: Route a T3 Code assignment from the message and conversation to child subagents or explicitly requested new threads.
 ---
 
 # T3 new
 
 ```text
-t3-new <thread|subagent> [checkout] [context] <assignment>
+$t3-new [request]
 ```
 
-Default to the **same worktree** and **fresh context**. Give each fresh worker its assignment and only the paths, decisions, and constraints it needs. Choose a thread when the user asks for a separate conversation. Choose a subagent when the user delegates work for this thread to verify and consolidate.
+## Route the request
 
-Use T3 Code MCP tools (via `acp-mcp-call` when needed). Follow `t3-orchestration` for model and effort selection. For another machine, resolve its `environmentId` with `t3_environment_links` and use it on supported calls.
+| Invocation | Response |
+| --- | --- |
+| Bare skill name | Offer up to two copyable next requests based on the active work, each with one reason. With no task context, show one example for a child and one for a new thread. Wait for a selection. |
+| Usage question, policy discussion, or human handover | Answer or prepare the handover in this conversation. Treat quoted commands as examples. |
+| Assignment | Apply explicit constraints first, including a named kind (`thread`, `threads`, `subagent`, `subagents`) or options such as `[checkout: new worktree]`. Infer the remaining details below and dispatch. |
+
+Resolve references such as “that review” or “same machine” from the active assignment. Carry forward its constraints. If the assignment itself is unclear, ask which work the user means.
+
+- **Ownership.** Keep the current conversation as orchestrator and delegate the assignment to a child by default. Open top-level conversations only when the user asks for them, for example “open a separate chat for each review.” For a new orchestrator, include its role and delegation assignment in the launch message.
+- **Destination.** Default to this machine and checkout. Infer a remote destination from where the user asks to run the work or an established destination for that assignment. A machine mentioned as the subject of a review or in an example is not a destination. Resolve a remote project or worktree on the selected machine. Ask for its identity only if the available context leaves multiple plausible targets.
+- **History.** Default to a fresh conversation. Give each worker its assignment and the paths, decisions, and constraints it needs. Use a fork when the user wants the full conversation copied into a new thread.
+
+Use T3 Code MCP tools (via `acp-mcp-call` when needed). Use [the routing policy](../t3-orchestration/reference/routing-policy.md) for model and effort selection and for splitting parallel work. Pass overrides in `modelSelection` for `t3_thread_launch` and in `target` for `create_threads` or `delegate_task`. For another machine, resolve its `environmentId` with `t3_environment_links` and use it on supported calls.
 
 ## Threads
 
@@ -27,6 +39,6 @@ Return each thread’s verbatim link with its assignment, model, and checkout. W
 
 ## Subagents
 
-Use the native foreground subagent tool for a shared checkout when it supports the resolved model and settings under the current provider. Use `delegate_task` for background work, another provider, explicitly requested settings, or a separate checkout. Set its `isolation` to `"shared"` for the current checkout or `"worktree"` for a new one. Fresh context applies to both (use `fork_turns: "none"` with Codex’s native tool).
+Use the native launcher for local foreground work in the shared checkout when the current provider supports the resolved model and settings and the user requested no special settings or launcher. With Codex, pass `fork_turns: "none"`. Otherwise use `delegate_task`. Set `isolation` to `"shared"` or `"worktree"` according to the requested checkout. For a remote worker, set `target.environmentId`.
 
-Call `orchestrator_capabilities` before the first `delegate_task` in the thread and reuse the catalog. Follow each delegate’s `next`, then verify and consolidate the results. The `fork` and `project root` overrides require a top-level thread. If requested for a subagent, explain the constraint before changing ownership.
+Call `orchestrator_capabilities` before the first `delegate_task` in the thread and reuse the catalog. Follow each delegate’s `next`, and use the native wait mechanism for foreground children. Verify and consolidate all child results in the orchestrating conversation. The `fork` and `project root` overrides require a top-level thread. If requested for a subagent, explain the constraint before changing ownership.
