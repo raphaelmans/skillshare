@@ -683,6 +683,26 @@
         "agents/openai.yaml": "sha256:c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
       }
     },
+    "infisical-setup": {
+      "source": "github.com/Infisical/ai-skills/skills/infisical-setup",
+      "type": "github-subdir",
+      "installed_at": "2026-12-05T20:47:19.997636+08:00",
+      "repo_url": "https://github.com/Infisical/ai-skills.git",
+      "subdir": "skills/infisical-setup",
+      "version": "4bd1270",
+      "tree_hash": "435d8d2539bba0d35f4c4c130cc1483c94f034ef",
+      "commit": "4bd1270d8a57f7433bfdc137b21686a9cccfa1a1",
+      "file_hashes": {
+        "SKILL.md": "sha256:a88efddffacdbcffd460ae618440a758eace10a89772727845404c9593610a03",
+        "references/agent-bootstrap.md": "sha256:4a20685a2b34dcddcb0fb37f31d2f54d9b3a01354221cb5e79c46d3b6a7ede26",
+        "references/cicd-integration.md": "sha256:b8f6bffb939590a28b6ae04fc40d0121dc2d790d40c571f99a6065544c35686d",
+        "references/cli-setup.md": "sha256:5d4de0ed96bdd292a163e282393f319558007fa1a5c6610e9086f83cf8d369f5",
+        "references/docker-integration.md": "sha256:87219fd38b216819bfceca3b5f4332419e1e1f5a88d1daee6f61404773eae30f",
+        "references/kubernetes-operator.md": "sha256:46a5e58697a2e26506c8b6ebaa7ea98214c4c7be8da16f4ec5ba673a1d9e1f57",
+        "references/machine-identity-auth.md": "sha256:09038045bc0fbcbffabbcbd46f61ebb72c91d4ef7e77f53d614137d0bf796413",
+        "references/sdks.md": "sha256:5664013ef3c720c1f4beea21aa36f5498192a7c9de12d01250abc7c033cfe524"
+      }
+    },
     "jakubkrehel/afk": {
       "source": "https://github.com/jakubkrehel/skills/skills/afk",
       "type": "github-subdir",
