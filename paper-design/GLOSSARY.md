@@ -50,9 +50,13 @@ _Avoid_: Scope, scoping slice
 The Job that draws or updates canonical components and screens from a Spec, a chosen Sketch or an evidenced redesign boundary. It writes only to Paper.
 _Avoid_: Design slice, components + screens
 
+**Verification**:
+The Job that audits drawn Paper designs across requirements, cohesion, and visual critique and fixes blocking findings in Paper until they converge. It writes only to Paper.
+_Avoid_: Code audit, static-only check, creating undrawn pages
+
 **Design-verification**:
-The Job that audits Paper designs across requirements, cross-route cohesion, and visual critique and fixes blocking findings in Paper until they converge. It writes only to Paper.
-_Avoid_: Design review inside Design, code audit, static-only check
+The composite Job that runs Design under Scope Approval followed immediately by Verification. It writes only to Paper.
+_Avoid_: Mixing verification into light Design, skipping Scope Approval
 
 **Reconcile**:
 The Job that reconciles a Spec and Paper, or syncs an implemented inference from its inventory entry to Paper.
@@ -107,7 +111,7 @@ An explicit user approval a Job must have before it changes anything outside the
 _Avoid_: Step, routing decision, implied consent
 
 **Scope Approval**:
-The Gate that lets Design make the Paper writes a shown assessment report listed.
+The Gate that lets Design or Design-verification make the Paper writes a shown assessment report listed (plus bounded verification fixes on those open surfaces during Design-verification).
 _Avoid_: Paper Approval, implied continuation
 
 **Reconcile Audit**:

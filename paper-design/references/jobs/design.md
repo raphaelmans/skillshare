@@ -1,6 +1,6 @@
 # Design
 
-Draw or update canonical components and screens on their owner pages after Scope Approval. Its only writes are in Paper. Design stops after drawing the approved batches and `draw`'s single per-batch screenshot check; multi-pass verification and polish belong to [Design-verification](design-verification.md).
+Draw or update canonical components and screens on their owner pages after Scope Approval. Its only writes are in Paper. Design stops after drawing the approved batches and `draw`'s single per-batch screenshot check; multi-pass verification and polish belong to [Verification](verification.md) (or [Design-verification](design-verification.md) to run both together).
 
 ## Triggers
 
@@ -33,4 +33,4 @@ Paper Target(s), Scope Approval, and one source of requirements:
 
 A report with the Paper Target(s), the Spec, Sketch or redesign boundary, completed batches, linked Component Frames and Screen Artboards (formatted per [open-paper-file](../steps/open-paper-file.md#reference-a-specific-surface)), coverage and open work. When the area has a Requirements Inventory, list its in-scope Visible Keep IDs beside the verified canonical references that cover them. List each uncovered ID with the missing state, and carry the Nonvisual IDs forward as delivery criteria.
 
-Offer [Design-verification](design-verification.md) to run a full audit-and-fix verification loop before locking the design, or [Plan](plan.md) to carry these surfaces and criteria straight into the Spec, Tickets, and Design Ticket.
+Offer [Verification](verification.md) to audit and fix the drawn surfaces before locking the design, or [Plan](plan.md) to carry these surfaces and criteria straight into the Spec, Tickets, and Design Ticket.

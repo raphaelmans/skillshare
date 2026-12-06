@@ -2,16 +2,16 @@
 
 Draw or update Component Frames and Screen Artboards in Paper, in the product's font and tokens, and review them by screenshot.
 
-- **Reads:** the approved scope report, Reconcile Plan, verified Design-verification findings, or Sketch Brief; canonical frames and artboards; the [read-the-ui-system](read-the-ui-system.md) result; and the Spec or redesign coverage
+- **Reads:** the approved scope report, Reconcile Plan, actionable Verification findings, or Sketch Brief; canonical frames and artboards; the [read-the-ui-system](read-the-ui-system.md) result; and the Spec or redesign coverage
 - **May change:** Paper pages, Component Frames, Screen Artboards in the approved destination Paper Target(s)
-- **Gate:** Scope Approval (Design), Reconcile Approval (Reconcile), none for Design-verification (open surfaces) or a Sketch on its own Sketch Page. Overwriting conflicting shared Paper tokens needs its own ask.
+- **Gate:** governed by the calling Job in [SKILL.md](../../SKILL.md#gates). Overwriting conflicting shared Paper tokens needs its own ask.
 
 ## Before the first node
 
 1. Follow the loaded Paper guide for typography, row alignment, clipping, and finishing.
 2. Name the product font families and tokens in the report and use them from the first node, so nothing is drawn in a default and corrected later. Tokens are per Paper file: inspect `get_tokens` on the destination `fileId`, and when a continuation file lacks the product's tokens from an earlier file or repository, apply the resolved product tokens without overwriting conflicting tokens without approval.
 3. Reuse or create the approved owner pages in the resolved destination file, named by the Page arrangement table in [SKILL.md](../../SKILL.md). Get the owner page ID from `create_page` or `get_basic_info` on that destination `fileId`. Pass that `fileId` and `pageId` explicitly to page-scoped operations such as `create_artboard`. For node-scoped edits, use a parent node verified on that page and the matching `fileId`; never mix `pageId` or `nodeId` across files. Reopening an already open file leaves its active page unchanged.
-4. **Predecessor fidelity (existing screens):** before drawing or extending an existing product screen in a continuation or new-release Paper Target, resolve its predecessor canonical artboard from `docs/agents/paper.md` (across all `Active` and `Full` targets; if the manifest omits the prior design link for an existing product, note the gap and ask once before drawing). Inspect that predecessor artboard with both `get_screenshot` and `get_jsx`, then evolve from its actual chrome, header, navigation, tabs, and retained controls rather than redrawing from memory.
+4. **Predecessor fidelity (in-system evolution):** when evolving an existing screen in-system in a continuation target, inspect its open predecessor canonical artboard once per screen (`get_screenshot` plus [read-paper-surfaces](read-paper-surfaces.md) structural evidence) and build from its shell, navigation, and retained controls; re-inspect only when a follow-up edit touches those areas.
 5. **Reuse or copy a node:** Paper cloning (`duplicate_nodes`, `<x-paper-clone>`) only works within one `fileId`.
    - **Same `fileId`:** clone or duplicate the source node directly.
    - **Different `fileId`:** read the source node's exact JSX, computed styles, and tokens once (reusing [read-paper-surfaces](read-paper-surfaces.md) evidence), recreate it faithfully in the destination `fileId` leaving the source file untouched, and clone that destination-file instance into any additional screens in the same file.

@@ -9,7 +9,7 @@ Resolve one or more Paper Targets, confirm Paper is connected, and open each tar
 
 Take the first source that resolves the Paper file link(s) for the requested work:
 
-1. **The Paper file link(s) in the latest message.** Open every link supplied as part of a working set. When old and new designs are both supplied, open the one(s) identified as the target; if unclear, ask once. When an explicit link is a new or continuation target in an existing repository, still read `docs/agents/paper.md` (when present) and keep any registered `Active` or `Full` predecessor target that owns modified existing screens or shared components in the read set.
+1. **The Paper file link(s) in the latest message.** Open every link supplied as part of a working set. When old and new designs are both supplied, open the one(s) identified as the target; if unclear, ask once.
 2. **The target(s) recorded on an explicitly referenced inventory entry, Spec, or UI Ticket**, including the ticket's parent Design Section. Read just enough of the named record to identify the target(s), opening every file referenced for the in-scope surfaces. When references disagree about which file owns the **same** surface, resolve the discrepancy before acting.
 3. **Paper file link(s) in recent conversation that belong to the requested work.** Include all links in the active working set and ignore unrelated files discussed earlier.
 4. **The Paper Target(s) in a valid `docs/agents/paper.md` (Schema 2 multi-target or Schema 1 single-target, or legacy root `PAPER.md`) under one Manifest Root.** When the manifest lists multiple files, open the non-archived file(s) whose recorded Scope, Pages, or canonical surfaces match the requested work (plus any file holding referenced shared components or tokens). For Check-structure with no named file, open all non-archived targets in the manifest. A manifest pointing only to a known predecessor cannot resolve a request for a new design.
@@ -17,13 +17,15 @@ Take the first source that resolves the Paper file link(s) for the requested wor
 
 Set-up requires explicit source 1 link(s) to create, add, or retarget; an unscoped refresh of an existing valid manifest opens its `Active` targets (plus any `Full` or `Archived` targets explicitly named).
 
+For a new or continuation target resolved from sources 1–3 (outside an explicit Set-up retarget), also read `docs/agents/paper.md` when present and keep any `Active` or `Full` predecessor target owning modified existing screens or shared components in the read set. When modifying an existing product whose prior design link is absent from `docs/agents/paper.md`, note the gap and flag Set-up to register it.
+
 When several plausible candidate links conflict and do not form one working set, ask which one(s) to use. A target comes only from an explicit link or a valid committed manifest entry: the open/active file, recent files, `list_files`, the selection, and a bare file ID are never targets. When a link is invalid or inaccessible, ask for a corrected link and stop.
 
 A renamed file that keeps the manifest's file ID is the same target: continue, mention the new name once, and update the recorded name at the next authorized manifest write.
 
 ## Resolve the write target
 
-For write Jobs (Sketch, Design, Design-verification, Reconcile) and scoping (Size-up), each surface write needs one destination Paper Target:
+For write Jobs (Sketch, Design, Verification, Design-verification, Reconcile) and scoping (Size-up), each surface write needs one destination Paper Target:
 
 - **Existing surfaces** stay in their owning file unless that file is `Full` or the approved plan relocates them to an `Active` file.
 - **New pages, new surfaces, and Sketches** go to the explicitly named write target, else the single `Active` file whose Scope covers the area (or the sole `Active` file).
