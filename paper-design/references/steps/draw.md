@@ -2,9 +2,9 @@
 
 Draw or update Component Frames and Screen Artboards in Paper, in the product's font and tokens, and review them by screenshot.
 
-- **Reads:** the approved scope report or Reconcile Plan (or the Sketch Brief), canonical frames and artboards, the [read-the-ui-system](read-the-ui-system.md) result, and the Spec or redesign coverage
+- **Reads:** the approved scope report, Reconcile Plan, verified Design-verification findings, or Sketch Brief; canonical frames and artboards; the [read-the-ui-system](read-the-ui-system.md) result; and the Spec or redesign coverage
 - **May change:** Paper pages, Component Frames, Screen Artboards in the approved destination Paper Target(s)
-- **Gate:** Scope Approval (Design), Reconcile Approval (Reconcile), none for a Sketch on its own Sketch Page. Overwriting conflicting shared Paper tokens needs its own ask.
+- **Gate:** Scope Approval (Design), Reconcile Approval (Reconcile), none for Design-verification (open surfaces) or a Sketch on its own Sketch Page. Overwriting conflicting shared Paper tokens needs its own ask.
 
 ## Before the first node
 

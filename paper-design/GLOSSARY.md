@@ -50,6 +50,10 @@ _Avoid_: Scope, scoping slice
 The Job that draws or updates canonical components and screens from a Spec, a chosen Sketch or an evidenced redesign boundary. It writes only to Paper.
 _Avoid_: Design slice, components + screens
 
+**Design-verification**:
+The Job that audits Paper designs across requirements, cross-route cohesion, and visual critique and fixes blocking findings in Paper until they converge. It writes only to Paper.
+_Avoid_: Design review inside Design, code audit, static-only check
+
 **Reconcile**:
 The Job that reconciles a Spec and Paper, or syncs an implemented inference from its inventory entry to Paper.
 _Avoid_: Sync, to-paper, from-paper
