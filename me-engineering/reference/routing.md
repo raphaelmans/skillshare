@@ -1,0 +1,28 @@
+# No-argument routing
+
+Read this when `$me-engineering` is invoked with no slice argument. Build a context-aware recommendation from live repo signals and never auto-run a command.
+
+## Inspect signals (read-only)
+
+1. **Git & worktree state:** current branch, dirty files, divergence from `origin/<default-branch>`, open PR if any.
+2. **Repo governance:** presence of `docs/agents/product-mandate.md`, `VERIFICATION.md`, `mvp.md`, `DEPLOYMENT.md`, `docs/agents/paper.md`, `docs/agents/issue-tracker.md`, and any project `verify-*` skill.
+3. **Active thread context:** open Spec/issue number, drawn Paper surfaces, unverified code changes, or recently merged commits awaiting production confirmation.
+
+## Choose the top 2–3 recommendations
+
+Reason over the signals:
+
+- **Unapproved or newly drawn UI / Paper screens, or visual complaint on live UI** → `$me-engineering design <target>` (converge requirements, cross-route cohesion, and visual critique first).
+- **Exploratory idea, new feature, or bug without a governing spec** → `$me-engineering spec <target>` (capture mandate, preserved behaviors, statechart if stateful, and journeys before coding).
+- **Stateful, concurrent, optimistic, realtime, auth, or payment logic with subtle races** → `$me-engineering statechart <target>` (prove invariants before building or fixing).
+- **Approved spec/tickets ready to implement** → `$me-engineering build <spec>` (worktree, TDD, 2-axis code review).
+- **Code/PR green on unit tests & code review, but missing live browser proof or feature-map upkeep** → `$me-engineering verify <target>`.
+- **PR merged to `main`, production behavior not yet confirmed** → `$me-engineering release <target>`.
+- **Want the full regression-free pipeline end-to-end** → `$me-engineering full <target>` (or `$me-engineering full autonomous <target>` for CPO mode).
+
+## Output format
+
+1. **Signals observed** (3–4 compact bullets: branch/PR, mandate/verify presence, active spec/UI state).
+2. **Recommended next commands** (2–3 concrete commands with exact arguments and a one-line reason for each).
+3. **Full slice menu** (compact 1-line-per-slice fallback from `SKILL.md`).
+4. Stop and wait for the user to pick a command.
