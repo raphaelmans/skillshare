@@ -18,6 +18,7 @@ Reason over the signals:
 - **Approved spec/tickets ready to implement** → `$me-engineering build <spec>` (worktree, TDD, 2-axis code review).
 - **Code/PR green on unit tests & code review, but missing live browser proof or feature-map upkeep** → `$me-engineering verify <target>`.
 - **PR merged to `main`, production behavior not yet confirmed** → `$me-engineering release <target>`.
+- **Work already in progress or shipped and unclear which gates were skipped** → `$me-engineering check <target>` (read-only gap analysis that names the slice to run next).
 - **Want the full regression-free pipeline end-to-end** → `$me-engineering full <target>` (or `$me-engineering full autonomous <target>` for CPO mode).
 
 ## Output format

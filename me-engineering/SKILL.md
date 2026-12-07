@@ -1,7 +1,7 @@
 ---
 name: me-engineering
-description: "Personal end-to-end engineering playbook router: run one slice (design, spec, statechart, build, verify, release) or full for the phase-gated pipeline."
-argument-hint: "[design|spec|statechart|build|verify|release|full] [target]"
+description: "Personal end-to-end engineering playbook router: run one slice (design, spec, statechart, build, verify, release), check for what is lacking, or full for the phase-gated pipeline."
+argument-hint: "[check|design|spec|statechart|build|verify|release|full] [target]"
 disable-model-invocation: true
 ---
 
@@ -33,6 +33,7 @@ Run once before executing any slice:
 | Command | Phase | Purpose | Reference |
 | --- | --- | --- | --- |
 | *(no arg)* | Menu | Context-aware recommendation from repo signals; suggests 2–3 next commands without auto-running | [reference/routing.md](reference/routing.md) |
+| `check [target]` | Audit | Read-only gap analysis of the target against every slice's exit gate; reports what is lacking and recommends the slice to run next | [reference/check.md](reference/check.md) |
 | `design [target]` | Design | Paper design-verification loop or rendered-UI 3-axis convergence audit (requirements, cohesion, visual critique) | [reference/design.md](reference/design.md) |
 | `spec [target]` | Plan | Mandate-aligned spec with preserved non-regressions, conditional `/statechart` invariants, and verification journeys | [reference/spec.md](reference/spec.md) |
 | `statechart [target]` | Model | TLA+ / TLC statechart check wired into spec acceptance criteria, regression tests, and live walkthrough steps | [reference/statechart.md](reference/statechart.md) |
@@ -44,8 +45,8 @@ Run once before executing any slice:
 ## Routing
 
 - **No argument:** read [reference/routing.md](reference/routing.md) and present the context-aware menu; never auto-run a command.
-- **Explicit slice (`design`, `spec`, `statechart`, `build`, `verify`, `release`, `full`):** load only that slice's reference file and execute it through its exit gate.
-- **Aliases:** `all`, `deliver`, `ship-keeper`, `e2e` → `full`; `ui-audit`, `design-loop` → `design`; `model`, `transitions` → `statechart`; `implement` → `build`; `prove`, `qa` → `verify`; `deploy`, `prod` → `release`.
+- **Explicit slice (`check`, `design`, `spec`, `statechart`, `build`, `verify`, `release`, `full`):** load only that slice's reference file and execute it through its exit gate.
+- **Aliases:** `gaps`, `audit`, `status`, `what's missing` → `check`; `all`, `deliver`, `ship-keeper`, `e2e` → `full`; `ui-audit`, `design-loop` → `design`; `model`, `transitions` → `statechart`; `implement` → `build`; `prove`, `qa` → `verify`; `deploy`, `prod` → `release`.
 - **Natural-language request without a slice name:** pick the single matching slice and state which slice you loaded; ask once if two slices with different write scopes both fit.
 - **Explicit waivers:** honor user waivers (e.g. `prototype`, `skip design`, `no rerun verification`, `spec only`) and list every waived check explicitly in the final report.
 - **Loading sibling user-invoked skills:** when a slice calls a user-invoked sibling skill (`to-spec`, `to-tickets`, `plan-with-verification`, `statechart`, `implement-spec`, `maintain-verification-skill`), read its `SKILL.md` from the sibling `<skill-name>/SKILL.md` directory next to this skill's root folder (or wherever the harness lists it) if the harness cannot invoke it directly, and follow its steps faithfully.
