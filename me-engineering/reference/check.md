@@ -1,46 +1,56 @@
 # Check slice
 
-Read this for `$me-engineering check [target]`. Audit the target against every slice's exit gate, report what is lacking, and recommend the slice that closes the most important gap. Read-only: change no files, run no slice, and start no browser session.
+Read this for `$me-engineering check [target]`. Analyze the conversation so far, report which parts of the playbook it skipped or left unproven, and recommend the slice that closes the most important gap. Read-only: change no files and run no slice.
 
-`check` differs from the no-argument menu: the menu suggests commands from repo signals, while `check` looks for proof that each gate was met for one target.
+`check` differs from the no-argument menu: the menu suggests commands from repo signals, while `check` audits what this conversation actually did.
 
-## Resolve the target
+## Scope
 
-Use the named target (feature, spec/issue, PR, branch, route). With no target, use the current branch and its open PR; if the branch is the default branch with a clean tree, use the most recent merged PR and say so.
+Analyze the current conversation from its first message, including any handoff or compaction summary. If the user names another thread and the harness can read it, analyze that thread instead and say so. A `[target]` narrows the analysis to that feature, spec, or PR within the conversation.
 
-## Collect evidence per gate
+## Read the conversation
 
-For each slice, look for evidence that its exit gate was met. Accept only evidence you can point to (file, commit, PR comment, issue, test name, verification report). An agent's earlier claim in chat is not evidence.
+Extract three things:
 
-| Slice | Gate is met when | Where to look |
-| --- | --- | --- |
-| `design` | UI change has an approved design or a 3-axis audit (requirements, cross-route cohesion, visual critique) with 0 open P0/P1 | Paper manifest (`docs/agents/paper.md`), design links in the spec, audit report in the PR or issue |
-| `spec` | Published spec has a Preserved Behaviors / Non-Regression list, Keeper or Prototype track, and named `verify-*` journeys | Issue tracker, spec files, PR description |
-| `statechart` | Stateful or vital flow has a checked model, and every counterexample maps to a named regression test | Spec acceptance criteria, `.tla`/model files, test names |
-| `build` | Static checks and tests are green, statechart regression tests exist, and 2-axis code review findings are resolved | CI status, test files in the diff, review comments |
-| `verify` | Commit-stamped live proof covers the changed journeys on desktop and mobile plus mandate stress checks, and the `verify-*` feature map reflects the changed behavior | Verification report, `verify-*` skill diff in the same PR, `VERIFICATION.md` |
-| `release` | Migrations applied, the right app deployed at the merged commit, env/secrets present, and a production smoke check passed | `DEPLOYMENT.md`, migration files against the deployed state, deploy status, smoke report |
+1. **What the user asked for.** Every request, constraint, and standard the user stated, including ones made in passing ("make sure it doesn't regress X", "this is a vital flow", "mobile too"). Note waivers verbatim (`prototype`, `skip design`, `spec only`).
+2. **What was done.** Skills invoked, commands run, files changed, PRs opened or merged, reports delivered.
+3. **What was claimed.** Statements such as "verified", "all green", "deployed", "done".
 
-Mark each gate as one of:
+Then sort each claim: a claim is **proven** when the conversation contains the tool call and output behind it, and **unproven** when it is only asserted, when the output shown does not cover what was claimed (unit tests shown, live behavior claimed), or when later changes touched the same behavior after the proof. When a claim matters to the recommendation and is cheap to confirm, spot-check it against the repo (git log, PR status, a file's presence) and report what you found.
 
-- **Met**: evidence found; cite it.
-- **Lacking**: required and no evidence, or evidence predates later changes to the same behavior (stale).
-- **Not applicable**: state why (no UI change, no stateful flow, not merged yet, `prototype` track).
-- **Waived**: the user waived it; quote the waiver.
+## Map to slice gates
 
-Decide applicability from the diff and the spec, not from what was run. A change that touches multi-step flows, optimistic or realtime state, caching, permissions, or payments requires `statechart`. A change that touches rendered UI requires `design`. Read the product mandate when present and flag any mandate rule the change touches without evidence it was checked.
+Decide which slices this work required from what was changed and what the user asked, not from what was run. A change to rendered UI requires `design`. A change to multi-step flows, optimistic or realtime state, caching, permissions, or payments requires `statechart`. The `Keeper` track requires `verify`; anything merged to the default branch requires `release`.
+
+| Slice | The conversation met the gate when it shows |
+| --- | --- |
+| `design` | An approved design or a 3-axis audit (requirements, cross-route cohesion, visual critique) ending with 0 open P0/P1 |
+| `spec` | A published spec with a Preserved Behaviors / Non-Regression list, a track, and named verification journeys, agreed before coding began |
+| `statechart` | A checked model, with every counterexample mapped to a named regression test |
+| `build` | Green static checks and tests, statechart regression tests written, 2-axis code review findings resolved |
+| `verify` | Live proof on the changed journeys (desktop and mobile, plus mandate stress checks) at the final commit, and the `verify-*` feature map updated for changed behavior |
+| `release` | Migrations applied, the right app deployed at the merged commit, env/secrets present, production smoke check passed |
+
+Mark each gate **Met** (cite the point in the conversation), **Lacking** (name the specific gap), **Not applicable** (say why), or **Waived** (quote the user).
+
+Also list, outside the gate table:
+
+- **Unanswered asks:** user requests or constraints that nothing in the conversation addressed.
+- **Mandate rules touched without a check**, when the repo has a product mandate.
+- **Order violations:** coding before the spec was approved, merge before live verification, "live" claimed from a merge.
 
 ## Recommend
 
-1. Pick the earliest lacking gate in pipeline order (`design` → `spec` → `statechart` → `build` → `verify` → `release`), because later proof built on a missing earlier gate is unreliable. Exception: when code is already merged or live, recommend `verify` or `release` first and list the earlier gaps as follow-ups.
+1. Pick the earliest lacking gate in pipeline order (`design` → `spec` → `statechart` → `build` → `verify` → `release`), because later proof built on a missing earlier gate is unreliable. Exception: when code is already merged or live, recommend `verify` or `release` first and list earlier gaps as follow-ups.
 2. Give the exact command with its argument, e.g. `$me-engineering statechart payment-marking`.
-3. If three or more gates are lacking, recommend `$me-engineering full <target>` instead and say which slices it will skip as already met.
+3. If three or more gates are lacking, recommend `$me-engineering full <target>` and say which slices it will skip as already met.
 4. If nothing is lacking, say so in one line and recommend nothing.
 
 ## Output format
 
-1. **Target**: what was checked, at which commit or PR.
-2. **Gate table**: one row per slice with status and the evidence or the specific gap (for example "no regression test for the concurrent-write counterexample", not "tests incomplete").
-3. **Recommended slice**: one command and a one-line reason.
-4. **Other gaps**: remaining lacking gates in order, one line each.
-5. Stop and wait for the user to choose.
+1. **What this conversation set out to do**: one or two lines.
+2. **Gate table**: one row per slice with status and the evidence or the specific gap ("live check ran before the last two commits", not "verification incomplete").
+3. **Unanswered asks and order violations**: one line each; omit the heading if there are none.
+4. **Recommended slice**: one command and a one-line reason.
+5. **Other gaps**: remaining lacking gates in order, one line each.
+6. Stop and wait for the user to choose.

@@ -33,7 +33,7 @@ Run once before executing any slice:
 | Command | Phase | Purpose | Reference |
 | --- | --- | --- | --- |
 | *(no arg)* | Menu | Context-aware recommendation from repo signals; suggests 2–3 next commands without auto-running | [reference/routing.md](reference/routing.md) |
-| `check [target]` | Audit | Read-only gap analysis of the target against every slice's exit gate; reports what is lacking and recommends the slice to run next | [reference/check.md](reference/check.md) |
+| `check [target]` | Audit | Read-only analysis of the conversation so far: which slice gates it skipped or left unproven, which asks went unanswered, and the slice to run next | [reference/check.md](reference/check.md) |
 | `design [target]` | Design | Paper design-verification loop or rendered-UI 3-axis convergence audit (requirements, cohesion, visual critique) | [reference/design.md](reference/design.md) |
 | `spec [target]` | Plan | Mandate-aligned spec with preserved non-regressions, conditional `/statechart` invariants, and verification journeys | [reference/spec.md](reference/spec.md) |
 | `statechart [target]` | Model | TLA+ / TLC statechart check wired into spec acceptance criteria, regression tests, and live walkthrough steps | [reference/statechart.md](reference/statechart.md) |
