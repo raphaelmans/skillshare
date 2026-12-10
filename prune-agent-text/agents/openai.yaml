@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune Agent Text"
+  short_description: "Replace prose rules with checks and ablate repo agent text"
+  default_prompt: "Use $prune-agent-text to audit unstructured agent-facing text in this repo, convert enforceable rules into code/lints/tests, and run a blinded ablation eval."
