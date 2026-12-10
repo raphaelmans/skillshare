@@ -1,30 +1,24 @@
 # assess-design-scope
 
-Classify the smallest Design Scope that contains the requested change and its effects, list what needs a decision, and plan owner pages and batches. Analysis only.
+Classify the smallest Design Scope covering the change, surface decisions, and plan owner pages and batches. Read-only; its report is what Scope Approval approves.
 
-- **Reads:** the Spec, chosen Sketch or scoped redesign coverage, the area's Requirements Inventory, the [read-the-ui-system](read-the-ui-system.md) result, repository routes, components, navigation, and tests, and the relevant Paper pages
-- **May change:** nothing; its report is what Scope Approval approves
+## Design Scope ladder (classify upward)
 
-## Classify upward
+Start lowest and escalate only when user-visible impact requires it:
+1. **Surface Change:** localized edit to a screen, Component Family, state, variation, or responsive layout without adding a flow.
+2. **User Flow:** ordered user actions/decisions from trigger to outcome within a journey.
+3. **User Journey:** end-to-end experience pursuing a distinct goal across one or more flows.
+4. **Product Overhaul:** coordinated change across multiple journeys, major product areas, or shared navigation/foundations.
 
-Start at the lowest Design Scope level ([GLOSSARY.md](../../GLOSSARY.md)) and escalate when the user-visible impact requires it. For a redesign, use the named boundary and both inventories from [map-redesign-coverage](map-redesign-coverage.md). A discrepancy ticket describes only its own slice.
+For a redesign, scope from the confirmed boundary + [redesign-coverage](redesign-coverage.md). A discrepancy ticket covers only its own slice.
 
-## Analyze
+## Analyze & plan
 
-- Separate confirmed requirements, assumptions, gaps, and optional enhancements. In the scope report, identify what the user supplied, what will be drawn in context, and what will be inferred in code under [confirm-design-intent](confirm-design-intent.md). Put missing Paper-first designs in the drawing sequence. Ask a question with a recommended answer when a product decision is needed.
-- Show a table: an Impact table for a Surface Change, a Coverage table above that. Use only applicable columns: user story, visual or non-visual, flow or journey, existing vs new, screens and Component Families, states, branches and recovery, dependencies, reuse from the UI system, status.
-- Block design only on unresolved behavior, navigation, permissions, data, required states, flow, or composition. Optional enhancements stay out unless the Spec is changed to include them.
-- When a gap lives in the Spec's text, show the exact edit and name Reconcile as the Job that applies it.
+- Separate confirmed requirements, assumptions, blocking gaps (unresolved behavior, navigation, permissions, data, required states, flow, or composition), and optional enhancements (exclude unless Spec adds them). Distinguish supplied designs, Paper-first drawing work, and code-first inferences. Propose exact Spec-text edits for Spec gaps and name Reconcile to apply them.
+- Show an Impact table (Surface Change) or Coverage table (higher scopes) with only applicable columns: story/ID, visual/non-visual, flow/journey, existing vs new, screens/families, states/recovery, dependencies, UI-system reuse, status.
+- **Page Ownership Plan:** destination Paper Target ([open-paper-file](open-paper-file.md#resolve-the-write-target)) and canonical owner page per family/artboard per [SKILL.md](../../SKILL.md#page-arrangement). Sketch/Archive pages are sources to copy from, never owners.
+- **Sequence:** shared foundations → primary journeys/happy paths → branches/exceptions/edge cases; components before consuming screens.
+- **Approved surfaces:** if edits touch a signed-off design, name affected surfaces and ask user to reopen its closed Design Ticket first.
+- **Possible drift:** flag existing families, artboards, flows, or viewports that may now be stale; offer Reconcile.
 
-## Plan
-
-- **Page Ownership Plan:** the destination Paper Target (per [open-paper-file](open-paper-file.md#resolve-the-write-target)) and owner page for each family and artboard, by the Page arrangement table in [SKILL.md](../../SKILL.md), in human product names. Sketch and Archive pages are sources to copy from, never owners.
-- **Sequence:** shared foundations, primary journeys and happy paths, branch paths, exceptions, edge cases; components before the screens that consume them.
-- **Approved surfaces:** if the work would change a signed-off design, identify the affected surfaces and ask the user to reopen its closed Design Ticket before editing them.
-- **Possible drift:** from Spec and repository evidence alone, list existing families, artboards, flows, and viewports that may now be stale, and say that asking for Reconcile will audit them.
-
-## Report
-
-Lead with what needs a decision. Size the report to the scope: a Surface Change with no gap is a short report (target, Spec, families and states, pages, sequence). Include each workspace's UI-system classification.
-
-Done when: the scope level, decisions, Page Ownership Plan and sequence are reported, or every blocking gap is named as a question.
+Lead the report with open decisions (each with a recommended answer), size it to scope, and include each workspace's UI-system classification.

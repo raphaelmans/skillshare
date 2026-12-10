@@ -1,36 +1,22 @@
 # Build
 
-Confirm Paper Approval and that Paper and the tickets agree, then Relay to `/implement` or `/implement-spec`. paper-design writes no code.
-
-## Triggers
-
-- "Build it", "implement ENG-142", "put the design into the codebase"
-- "Start on the UI tickets"
-
-## Needs
-
-A Ready Spec and Paper Target(s). An implementation Relay also needs linked delivery tickets and Paper Approval.
+Confirm Paper Approval and ticket-to-design coverage, then Relay to `/implement` or `/implement-spec`. Writes **no code**.
 
 ## Steps
 
-1. [open-paper-file](../steps/open-paper-file.md)
-2. [find-the-spec](../steps/find-the-spec.md), loading every ticket, its blocking edges and the Design Ticket state.
-3. [Confirm design intent](../steps/confirm-design-intent.md) for the port. For a redesign, [map-redesign-coverage](../steps/map-redesign-coverage.md) against the published tickets. Check for unowned surfaces and missing design evidence. A single-ticket request checks its slice and affected hosts within the confirmed scope.
-4. Check [the Design Ticket lifecycle](../../SKILL.md). A UI ticket can start when its Design Ticket is closed or resolved and its own blockers are satisfied. For a whole Spec, check the coverage and dependency graph, then identify which tickets can start now. Do the coverage assessment before asking for sign-off. Send missing Paper-first designs to Design or Reconcile, and missing design links or a missing Design Ticket to Plan. For an agreed code-first inference, use the supplied reference, outcome and inventory row. Reopen approval only for changes to an approved design.
-5. [read-paper-surfaces](../steps/read-paper-surfaces.md) and [check-agreement](../steps/check-agreement.md) for ticket-to-design coverage. Compare the requested ticket's statements against what its references show. Its future implementation is evaluated at delivery. Identify who owns each port and which independent chains can start.
+1. [open-paper-file](../steps/open-paper-file.md) (open every Paper Target referenced by the Spec/Ticket, keeping separate `fileId`s).
+2. [find-the-spec](../steps/find-the-spec.md) (load all tickets, blocking edges, and Design Ticket state).
+3. [redesign-coverage](../steps/redesign-coverage.md) for ports/redesigns (a single-ticket request checks its slice, confirmed hosts, and visual boundary without re-asking settled scope).
+4. **Check readiness & Design Ticket lifecycle** ([SKILL.md](../../SKILL.md#gates)):
+   - A UI Ticket can start only when its Design Ticket is **closed/resolved** (triage labels like `ready-for-agent` never grant Paper Approval) and its real blockers are satisfied.
+   - Do coverage checks before asking for sign-off. Route missing Paper-first designs → Design/Reconcile; missing links/Design Ticket → Plan; unticketed surfaces (including unowned shared components) → `/to-tickets <spec>`. An agreed code-first inference with supplied reference, outcome, and inventory row does not block readiness.
+   - Report independently ready non-UI tickets or covered specs separately from blocked modules; declare whole-scope readiness only when the entire boundary has owners, links, retained criteria, and dependency paths.
+5. [read-paper-surfaces](../steps/read-paper-surfaces.md) + [check-agreement](../steps/check-agreement.md) comparing ticket statements/criteria against linked Paper surfaces.
 
-## Preflight report
+## Preflight & Ends with
 
-- Check that each port ticket includes its retained acceptance criteria and working baseline alongside its Paper links. Identify any missing criteria for the authorized tracker update before declaring the ticket ready. Report dependencies and unresolved requirements or Paper-first designs. An intentionally deferred artboard for an inferred surface is compatible with implementation readiness.
-- Small wording or visual questions, asked in one batch, each with a recommended answer.
-- Gaps that need spec or Paper edits go to Reconcile, not into the Relay.
-- Missing delivery tickets go to `/to-tickets <spec>` with the unowned rows. Report the full redesign ready only when the entire requested boundary meets the coverage criteria. Label a partial frontier with the specific tickets ready to start.
-
-## Ends with
-
-A Relay once the user answers the batch:
-
-- One ticket: `/implement <ticket>`.
-- The whole spec: `/implement-spec <spec>` once every in-scope port has an owner, reference, retained criteria and a dependency path. Normal sequencing between covered tickets belongs in the graph. Report an incomplete spec separately from ready individual tickets.
-
-Carry the direct Paper links, baseline criteria and answered decisions into the Relay. Instruct the delivery owner to [trace retained behavior on the integrated revision](../steps/check-agreement.md#retained-behavior-at-delivery) before declaring completion, including shared hosts changed by other tickets. Supply the inventory location for the results.
+- Verify each port ticket carries retained acceptance criteria, working baseline, exact [surface references](../steps/open-paper-file.md#reference-a-specific-surface) across all involved Paper files, and owner verification limits (flag missing criteria before declaring ready). Ask small wording/visual questions in one batch with recommendations; route real Spec/Paper gaps to Reconcile.
+- Once ready, **Relay**:
+  - Single ticket: `/implement <ticket>` (scoped strictly to that ticket).
+  - Whole spec: `/implement-spec <spec>` (only when full in-scope coverage + dependency graph is complete; otherwise report partial ready frontier).
+- Carry direct Paper file + surface links, retained vs new criteria, visual boundary, verification limits (never claim rendered parity if source-only/owner QA), answered decisions, [integrated delivery check](../steps/check-agreement.md#retained-behavior-at-delivery) (including shared hosts & roles), and inventory location.

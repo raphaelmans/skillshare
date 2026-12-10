@@ -1,49 +1,35 @@
 # open-paper-file
 
-Resolve one or more Paper Targets, confirm Paper is connected, and open each target file. Run this Step first in every Job except Inventory (which reads only code) and metadata-only Set-up updates. Tracker setup checks and the focused target lookup below can precede the first Paper call.
+Resolve Paper Target(s), confirm Paper MCP is connected, and open each file. Run first in every Job except Inventory and metadata-only Set-up updates (tracker config checks and focused target lookup may precede the first Paper call).
 
-- **Reads:** the user's message, recent conversation, the Paper Target(s) in `docs/agents/paper.md`, the Paper MCP
-- **May change:** nothing
+## Resolve targets
 
-## Resolve the target(s)
-
-Take the first source that resolves the Paper file link(s) for the requested work:
-
-1. **The Paper file link(s) in the latest message.** Open every link supplied as part of a working set. When old and new designs are both supplied, open the one(s) identified as the target; if unclear, ask once.
-2. **The target(s) recorded on an explicitly referenced inventory entry, Spec, or UI Ticket**, including the ticket's parent Design Section. Read just enough of the named record to identify the target(s), opening every file referenced for the in-scope surfaces. When references disagree about which file owns the **same** surface, resolve the discrepancy before acting.
-3. **Paper file link(s) in recent conversation that belong to the requested work.** Include all links in the active working set and ignore unrelated files discussed earlier.
-4. **The Paper Target(s) in a valid `docs/agents/paper.md` (Schema 2 multi-target or Schema 1 single-target, or legacy root `PAPER.md`) under one Manifest Root.** When the manifest lists multiple files, open the non-archived file(s) whose recorded Scope, Pages, or canonical surfaces match the requested work (plus any file holding referenced shared components or tokens). For Check-structure with no named file, open all non-archived targets in the manifest. A manifest pointing only to a known predecessor cannot resolve a request for a new design.
+Take the first source that resolves the working set:
+1. **Paper link(s) in the latest message.** Open all links in the working set. If old and new links are both supplied and unclear, ask once.
+2. **Target(s) recorded on an explicitly referenced inventory entry, Spec, or UI Ticket** (including parent Design Section). Read just enough to identify all files for in-scope surfaces; resolve conflicting owners for the same surface before acting.
+3. **Paper link(s) in recent conversation belonging to the requested work** (ignore unrelated files discussed earlier).
+4. **Valid `docs/agents/paper.md` (Schema 2 or 1, or legacy root `PAPER.md`) under one Manifest Root.** Open non-archived target(s) matching requested Scope, Pages, or surfaces (plus files owning referenced shared components/tokens). Unscoped Check-structure opens all non-archived targets. A manifest pointing only to a known predecessor cannot resolve a new-design request.
 5. **Otherwise ask for the link(s) and stop.**
 
-Set-up requires explicit source 1 link(s) to create, add, or retarget; an unscoped refresh of an existing valid manifest opens its `Active` targets (plus any `Full` or `Archived` targets explicitly named).
-
-For a new or continuation target resolved from sources 1–3 (outside an explicit Set-up retarget), also read `docs/agents/paper.md` when present and keep any `Active` or `Full` predecessor target owning modified existing screens or shared components in the read set. When modifying an existing product whose prior design link is absent from `docs/agents/paper.md`, note the gap and flag Set-up to register it.
-
-When several plausible candidate links conflict and do not form one working set, ask which one(s) to use. A target comes only from an explicit link or a valid committed manifest entry: the open/active file, recent files, `list_files`, the selection, and a bare file ID are never targets. When a link is invalid or inaccessible, ask for a corrected link and stop.
-
-A renamed file that keeps the manifest's file ID is the same target: continue, mention the new name once, and update the recorded name at the next authorized manifest write.
+Special cases:
+- **Set-up** requires source 1 link(s) to create/add/retarget; an unscoped refresh opens `Active` targets (plus explicitly named `Full`/`Archived` targets).
+- **Predecessor read set:** when a new/continuation target comes from sources 1–3 (outside an explicit Set-up retarget), still read `docs/agents/paper.md` if present and keep any `Active`/`Full` predecessor owning modified existing screens or shared components in the read set. If a modified existing product's prior link is absent from `docs/agents/paper.md`, note the gap and flag Set-up.
+- **Never guess targets:** the open/active file, recent files, `list_files`, the selection, and bare file IDs are never targets. Ask if plausible links conflict or a link is inaccessible. A renamed file with the same file ID is the same target (mention once; update at next authorized manifest write).
 
 ## Resolve the write target
 
-For write Jobs (Sketch, Design, Verification, Design-verification, Reconcile) and scoping (Size-up), each surface write needs one destination Paper Target:
-
-- **Existing surfaces** stay in their owning file unless that file is `Full` or the approved plan relocates them to an `Active` file.
-- **New pages, new surfaces, and Sketches** go to the explicitly named write target, else the single `Active` file whose Scope covers the area (or the sole `Active` file).
-- When several `Active` files could plausibly host new work, ask once which should receive it (with a recommendation) and stop. Keep `Full` files free of new pages or artboards; if every registered file is `Full`, stop and ask for a continuation link.
+Each write surface needs one destination file:
+- **Existing surfaces** stay in their owning file unless `Full` or relocation is approved.
+- **New pages, new surfaces, Sketches** go to the explicit write target, else the single matching `Active` file (or sole `Active` file).
+- If multiple `Active` files fit, ask once with a recommendation and stop. Never draw new pages/artboards in a `Full` file; if all files are `Full`, ask for a continuation link.
 
 ## Connect and open
 
 1. Call `get_guide({ topic: "paper-mcp-instructions" })` once per connected session as the first Paper call.
-2. Call `open_file` (in parallel when opening multiple unopened targets) and keep a map of each target to its returned canonical `fileId`. Reuse the loaded guide and `target → fileId` map across Jobs in the same conversation while connected.
-3. Pass the exact owning `fileId` to every later Paper call that accepts `fileId`, keeping every `pageId` and `nodeId` paired with its owning file.
-4. Name every resolved file in the report by its human name or link. Keep raw node IDs out of user-facing text.
-
-### If Paper is not connected
-
-When the Paper tools are missing or the guide call fails, stop and say Paper is not connected. Tell the user to open Paper Desktop with the file(s) available and reconnect the `paper` MCP server (`/mcp`); it connects only at startup or reconnect. Run no other Step and ask for no approval until it connects, because a report made before reconnecting has to be repeated.
-
-Done when: every resolved target file is open with its canonical `fileId` held (and any needed write target is unambiguous), or the Job has stopped with a single clear ask.
+2. Call `open_file` (in parallel for multiple targets) and maintain a `target → fileId` map across Jobs while connected. Pass explicit `fileId` to every Paper call; never mix `pageId` or `nodeId` across files.
+3. Name files by human name/link in user-facing text; omit raw node IDs.
+4. **If disconnected** (tools missing or guide fails): stop immediately, tell the user to open Paper Desktop with the file(s) available and reconnect `/mcp` (connects only at startup/reconnect). Run no other Step and ask for no approval until connected.
 
 ## Reference a specific surface
 
-Where a Job calls for an artboard or component link, prefer a verified node link. When Paper exposes only a page link, pair it with the exact artboard or frame name, enclosing frame if needed, and scenario, state or viewport. Identify the owning Paper Target once at the report or plan header when all surfaces share one file, and per surface when surfaces span multiple files. Resolve the node on that page and confirm its identity before publishing it. Tell the implementer which node to read. An ambiguous locator is Pending Evidence. The base file URL identifies the file.
+Prefer a verified node link. If Paper exposes only a page link, pair it with the exact artboard/frame name, enclosing frame/parent path if ambiguous, and scenario/state/viewport. Name the Paper Target at the report header for single-file work, and per surface when spanning multiple files. Confirm node identity before publishing; an unresolved/ambiguous locator is `Pending Evidence` (never substitute the base file URL or active file).
