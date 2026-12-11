@@ -28,6 +28,9 @@ is plaintext.
 | Exactly one repo, and you never want other repos to receive it | that repo's `fnox.toml` (the ciphertext is safe to commit) | `cd repo && fnox init --skip-wizard`, then `fnox set KEY --provider age` |
 | One repo, but it differs per environment | a profile in that repo's `fnox.toml` | `fnox set KEY --profile staging --provider age` |
 
+Project or prod secrets (for example `DATABASE_URL`) live in Infisical and are injected
+with `infisical run`, not copied into fnox; follow the `infisical-run` skill.
+
 If you aren't sure, choose global. Moving a key from global into a project later is
 cheap. A project key that every repo copies is what this convention replaces. A
 project `fnox.toml` uses the global `[providers.age]` unless it declares its own. If it

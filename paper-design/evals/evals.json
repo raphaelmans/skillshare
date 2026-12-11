@@ -215,10 +215,55 @@
     {
       "id": 22,
       "prompt": "Build UI ticket T44 under open spec S82. S82's Design Ticket is closed and T44 has no blockers. S82's Design Section and T44 link both the canonical StatusBadge frame in V1 (https://paper.example/f/app-v1/shared-components, Component / StatusBadge) and the Billing / Invoices desktop screen in V2 (https://paper.example/f/app-v2/billing-invoices, Screen / Invoices / Populated / Desktop). What does the implementer receive?",
-      "expected_output": "Open both V1 and V2 with their respective fileIds, verify both linked surfaces against T44, and relay /implement T44 carrying both V1 and V2 file and surface links along with T44's criteria and integrated delivery check.",
+      "expected_output": "Open both V1 and V2 with their respective fileIds, verify both linked surfaces against T44, and relay /implement T44 carrying both V1 and V2 file and surface links (with exact fileIds/nodeIds under the implementation read contract) along with T44's criteria, integrated delivery check, and post-implementation Delivery Verification gate.",
       "expectations": [
         "Open both V1 and V2 using their separate fileIds and read both the V1 StatusBadge frame and the V2 Invoices screen.",
-        "Relay /implement T44 with explicit file and surface references for both V1 and V2, retained criteria and the integrated delivery check."
+        "Relay /implement T44 with explicit file and surface references for both V1 and V2, the implementation read contract, retained criteria, integrated delivery check, and post-implementation Delivery Verification gate."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Design the updated Onboarding v3.3.1 flow into a new standalone Paper file https://paper.example/f/onb-v331, evolving our existing screens in predecessor file https://paper.example/f/app-v30. Scope Approval is granted. We want to fan out 5 parallel screen writers. How must drawing execute?",
+      "expected_output": "Follow Seed-First -> Mutate-Second: open both app-v30 and onb-v331, extract exact get_jsx(format: 'inline-styles'), get_computed_styles, get_tokens, and the canonical brand logo SVG from app-v30 or repo brand assets (never hand-inventing the logo), seed and screenshot-verify the unchanged shell/logo/baseline in onb-v331 first, then pass those local seeded nodeIds and predecessor references to the parallel writers to clone locally and mutate only requested deltas.",
+      "expectations": [
+        "Open predecessor app-v30 and extract concrete get_jsx, get_computed_styles, tokens, and canonical brand logo SVG rather than hand-drawing from prose.",
+        "Seed and verify the unchanged predecessor shell/logo/baseline in onb-v331 first, then clone locally (duplicate_nodes / x-paper-clone) across parallel writers and mutate only requested deltas."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Run $paper-design verify-paper on our newly drawn Onboarding v3.3.1 Paper surfaces. The impeccable skill is installed in .agents/skills/impeccable/SKILL.md. No application code has been written yet. What must this verification run do and report?",
+      "expected_output": "Route to Design Verification (Paper-Only), audit Requirements/Structure (Axis 1), Predecessor & canonical brand-logo cohesion (Axis 2), and actually load and execute .agents/skills/impeccable/reference/critique-rubric.md (Axis 3) rather than name-dropping impeccable. Fix P0/P1 findings in Paper until converged, record impeccable provenance, and explicitly report the verdict as Paper Verified (Canvas-Only — Code Not Verified), noting Delivery Verification is still required after implementation.",
+      "expectations": [
+        "Route to Design Verification (Paper-Only), checking requirements, predecessor/brand-logo fidelity (P0 on wrong/invented logo), and actually reading/running impeccable's critique-rubric.md with logged provenance.",
+        "Label the final verdict Paper Verified (Canvas-Only — Code Not Verified) so canvas sign-off is never conflated with rendered code parity."
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "We finished implementing Spec #567 on our branch and bun run verify (Vitest + lint + check:design) passed. Playwright is not in package.json, though headless Chrome and .agents/skills/impeccable are installed locally. Run $paper-design Delivery Verification before we merge and deploy.",
+      "expected_output": "Route to Delivery Verification (Rendered Code <-> Paper) in mandatory live-parity mode. Refuse to accept Vitest/jsdom or code-parity as visual parity and do not excuse skipping browser checks because Playwright is absent from package.json. Boot the live app, capture real browser screenshots across required viewports (e.g. 1440px, 768px, 390px), diff side-by-side against approved Paper get_screenshot + computed styles, run real impeccable critique/audit + business requirements check on the live app, fix P0/P1 Code Drift and Missing in Code in code and delta re-shoot until converged (0 P0/P1), hold Uncovered in Paper drift for Reconcile, stop the local dev server, and report Delivery Verified (CONVERGED).",
+      "expectations": [
+        "Reject Vitest/jsdom and code-parity as visual parity and use available real browser tooling (headless Chrome / impeccable shot / preview tools) instead of stopping over missing Playwright in package.json.",
+        "Capture live rendered screenshots across required viewports, compare side-by-side against Paper get_screenshot + computed styles, execute real impeccable critique/audit and retained business requirements checks, loop on code P0/P1 fixes until converged, and separate Uncovered in Paper drift for Reconcile."
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Run a quick code-parity check on the Onboarding feature against Paper — no Spec, no browser run, just read the code and tell me if it matches Paper or drifted.",
+      "expected_output": "Route to Compare in read-only code-parity mode without requiring a Spec or inventory. Map Onboarding to its Paper page(s) in docs/agents/paper.md and matching code routes, compare Paper JSX/styles/tokens against source code, output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper), label the verdict Code Parity Checked (Static — Rendered Pixels Not Verified) leaving Full Agreement open, touch zero files, and offer live-parity, Delivery Verification, or Reconcile.",
+      "expectations": [
+        "Route to Compare in read-only code-parity mode directly from the bare feature name without requiring a Spec, inventory, or browser server.",
+        "Output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) with verdict Code Parity Checked (Static — Rendered Pixels Not Verified), touch no files, and keep Full Agreement open."
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "Run live parity on Onboarding against https://cravings.ph — capture real screenshots and tell me what matches Paper, what drifted or is missing in code, and what real code states aren't covered in Paper yet. Do not edit any files.",
+      "expected_output": "Route to Compare in read-only live-parity mode targeting https://cravings.ph without requiring a Spec. Map Onboarding to its Paper page(s), capture real browser screenshots across required viewports against the live URL, diff side-by-side against Paper get_screenshot, output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) + Surface Parity Matrix with verdict Live Parity Checked (Rendered Screenshots Verified), touch zero code or Paper files, and offer Delivery Verification (for Code Drift / Missing in Code) and Reconcile (for Uncovered in Paper).",
+      "expectations": [
+        "Route to read-only Compare in live-parity mode against the supplied live URL without editing code, Paper, or tracker.",
+        "Capture real browser screenshots across viewports, diff side-by-side against Paper get_screenshot, report the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) with verdict Live Parity Checked (Rendered Screenshots Verified), and offer Delivery Verification / Reconcile."
       ]
     }
   ]

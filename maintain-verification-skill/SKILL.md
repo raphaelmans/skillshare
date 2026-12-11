@@ -18,19 +18,27 @@ Pick one, and say which:
 
 ## Edit scope
 
-Only edit the verification skill's own directory (its SKILL.md, features/, and any harness scripts it owns). Never edit product code during a run: a behavior the map describes that the app no longer does is either doc drift (fix the map) or a product regression (report it, don't paper over it in docs).
+Edit only the verification skill's own directory (`SKILL.md`, `features/`, and its harness scripts). Fix doc drift there and report product regressions to the user.
+
+Model stateful, concurrent, and protocol behavior in runnable Tear tests against real application code, following `$me-engineering tear`.
 
 ## Pass
 
-0. **Locate the target.** Find the verification skill to maintain: the project-local skill whose body has launch/drive sections and a feature map (usually `.cursor/skills/verify-*/`). Several candidates → ask which one; none → stop and point at `/create-verification-skill` instead of inventing a target.
+0. **Locate the target.** Find the project-local skill with launch/drive sections and a feature map. Check `.skillshare/skills/verify-*/`, `.claude/skills/verify-*/`, `.agents/skills/verify-*/`, or `.cursor/skills/verify-*/`. Several candidates → ask which one. None → point at `/create-verification-skill` and stop.
 
-1. **Index hygiene.** Read the feature map README and glob its sibling files. Fix missing, extra, duplicate, or dead entries. Lightweight; no generated inventory.
+1. **Index hygiene.** Read the feature map README and glob its sibling files. Fix missing, extra, duplicate, or dead entries in place. Replace active statechart workflow links with the repo's runnable Tear targets and record each feature's actual Tear coverage, including gaps.
+   Use Tear for all active model-based checks. Keep standalone statechart and TLA+ directories, including Stately/XState JSON models, in place as read-only historical archives. Leave archived models out of maintenance runs.
 
 2. **Source wave.** One read-only subagent per feature file, launched concurrently. Each explains "how does this user-facing feature work?" from source, flags likely doc drift with citations, and returns one concise live-verification recipe. Children never drive the app and never edit files. Return shape: feature summary / source entry points / likely drift or none / one recipe.
 
 3. **Reconcile.** Every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep recent churn for user-facing surfaces missing from the map — require a concrete source path before calling one missing.
 
-4. **Live pass.** Required even when source looks clean. The coordinator owns all driving; follow the verification skill's own launch model — one long-lived instance driven serially for servers and UIs, or a fresh isolated session per drive for short-lived CLIs (the skill's Launch section decides, not this one). Exercise every feature at least once, and hold three invariants the whole pass, whatever the failure: (1) never drive an instance you haven't health-checked since it last did something surprising — doctor before first drive, doctor on each fresh session where sessions are the unit, doctor again after any failed drive, and where doctor can't see the failure (a wedged UI state on a healthy process), reset to a known state or relaunch rather than hoping; (2) evidence captured so far survives every cleanup, checked at its named location, not assumed; (3) nothing a drive started outlives that drive's usefulness — failed-iteration residue is cleaned whether the session is stuck, exited, or shared (for a shared instance, clean the residue, not the instance). A doctor failure caused by skill drift is drift: fix it under edit scope and retry once — restart whatever the fix invalidated, nothing more — before calling the pass `blocked`. A feature that can't be reached is `verified-unreachable` only with the concrete prerequisite (auth, entitlement, OS, external state) and the route attempted; if the map omits that prerequisite, that's drift. Any harness fix from triage gets re-driven live before it ships. Final teardown happens after the last drive of the run — including those re-proofs — so nothing outlives the run (evidence stays, per the skill).
+4. **Live pass.** The coordinator drives every feature even when source looks clean. Follow the target's Launch section for shared instances or fresh isolated sessions.
+   - Run the documented `tear doctor` and bounded `tear test` commands alongside the live pass when present. Check that they pass and record the results. Use the harness for live UI, auth, realtime, and PWA journeys. Keep SQL locks and RLS in DB-backed suites.
+   - Run the harness doctor before the first drive, on each fresh session, and after a failed or unexpected drive. Reset or relaunch when doctor misses a wedged state. For doctor failures caused by skill drift, fix within edit scope and retry once before calling the pass `blocked`. Restart only what the fix invalidated.
+   - Clean up drive residue once it has served its purpose, including after a stuck or exited session. Preserve a usable shared instance. Check that captured evidence survives each cleanup at its named location.
+   - Mark a feature `verified-unreachable` only with the route attempted and concrete prerequisite (auth, entitlement, OS, external state). Add missing prerequisites to the map.
+   - Re-drive every harness fix before shipping. Tear down after the final drive and verify that evidence survives teardown.
 
 5. **Triage.** Wrong or missing user-POV description → doc drift, fix it. Working behavior the harness can't drive → harness gap, fix it; a harness fix follows the same helpers rule as generation (scripts executable, invocation documented in the skill body). App behavior that's actually broken → product gap; record it for the user, keep it out of this PR.
 

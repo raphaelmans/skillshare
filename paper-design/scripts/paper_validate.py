@@ -6,6 +6,8 @@ Subcommands:
   pages <json> [<json> ...]    Validate Paper page-tree JSON files and cross-file ownership.
   inventory <path>             Validate docs/agents/design-inventory/<area>.md.
   verification-config <root>   Resolve & validate ## Verification (paper.local.md > paper.md).
+  detect-tools [root]          Locate installed impeccable assets and real browser runtimes.
+  parity-check <report.json>   Validate canvas, code-parity, live-parity, or delivery verdict JSON.
   upgrade-manifest <path>      Upgrade a Schema 1 manifest to Schema 2, preserving rows.
 """
 
@@ -14,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -22,6 +25,16 @@ from typing import Any
 VALID_TARGET_STATUSES = {"Active", "Full", "Archived"}
 VALID_INVENTORY_KINDS = {"Visible", "Nonvisual"}
 VALID_INVENTORY_STATUSES = {"Keep", "Change", "Retire"}
+VALID_PARITY_MODES = {"canvas", "code-parity", "live-parity", "delivery"}
+VALID_LEDGER_BUCKETS = {
+    "Matched",
+    "Code Drift",
+    "Missing in Code",
+    "Uncovered in Paper",
+    "Pending Evidence",
+}
+NON_BROWSER_EVIDENCE = {"vitest", "jest", "jsdom", "happy-dom", "lint", "tsc", "static", "check:design"}
+IMPECCABLE_PROVENANCE_RE = re.compile(r"^(?:impeccable:\s*)?(?:loaded\s+\S+|unavailable\b)", re.IGNORECASE)
 ABSENT_STATUS_RE = re.compile(r"^Absent at \S+", re.IGNORECASE)
 INVENTORY_ID_RE = re.compile(r"^R-\d+$")
 
@@ -39,6 +52,9 @@ VERIFICATION_KEY_MAP = {
     "model": "model",
     "effort": "effort",
     "runtime mode": "runtime_mode",
+    "app url": "app_url",
+    "start command": "start_command",
+    "viewports": "viewports",
 }
 
 SPEC_SEGMENT_RE = re.compile(
@@ -49,6 +65,9 @@ AMBIGUOUS_PAGE_RE = re.compile(
     r"^(?:untitled|draft|misc|miscellaneous|scratch|temp|tmp|wip|page\s*\d*)$",
     re.IGNORECASE,
 )
+VERIFICATION_LINE_RE = re.compile(r"^[-*]?\s*\**([^:*]+?)\**\s*:\s*(.*?)\s*$")
+WHITESPACE_RE = re.compile(r"\s+")
+APP_URL_RE = re.compile(r"^https?://\S+$")
 
 SCHEMA2_TABLES: dict[str, list[str]] = {
     "Paper Targets": [
@@ -495,7 +514,7 @@ def parse_and_validate_verification_section(
         stripped = ln.strip()
         if not stripped or stripped.startswith("<!--"):
             continue
-        m = re.match(r"^[-*]?\s*\**([^:*]+?)\**\s*:\s*(.*?)\s*$", stripped)
+        m = VERIFICATION_LINE_RE.match(stripped)
         if not m:
             findings.append(
                 Finding(
@@ -505,7 +524,7 @@ def parse_and_validate_verification_section(
                 )
             )
             continue
-        raw_key = re.sub(r"\s+", " ", m.group(1).strip().lower())
+        raw_key = WHITESPACE_RE.sub(" ", m.group(1).strip().lower())
         val = m.group(2).strip().strip("`")
         if raw_key not in VERIFICATION_KEY_MAP:
             findings.append(
@@ -528,6 +547,18 @@ def parse_and_validate_verification_section(
                 )
             else:
                 raw_cfg[norm_key] = val.lower() == "true"
+        elif norm_key == "viewports":
+            items = [v.strip() for v in val.split(",") if v.strip()]
+            if not items:
+                findings.append(
+                    Finding(
+                        "invalid_verification_viewports",
+                        location,
+                        "'Viewports' must list at least one viewport (e.g. '1440, 768, 390')",
+                    )
+                )
+            else:
+                raw_cfg[norm_key] = items
         else:
             raw_cfg[norm_key] = val
 
@@ -571,6 +602,15 @@ def _validate_verification_values(cfg: dict[str, Any], location: str) -> list[Fi
                 "missing_verification_environment",
                 location,
                 "Runner 'remote-t3-thread' requires 'Environment' (linked machine hint or environmentId)",
+            )
+        )
+    app_url = cfg.get("app_url")
+    if app_url and not APP_URL_RE.match(app_url):
+        findings.append(
+            Finding(
+                "invalid_verification_app_url",
+                location,
+                f"App URL '{app_url}' must be an http:// or https:// URL",
             )
         )
     return findings
@@ -885,6 +925,311 @@ def upgrade_schema1_to_schema2(
     return "\n".join(parts).rstrip() + "\n"
 
 
+def _portable_path(path: Path, repo_root: Path) -> str:
+    """Return a clean repo-relative POSIX path when inside repo_root, else absolute."""
+    try:
+        return path.resolve().relative_to(repo_root).as_posix()
+    except ValueError:
+        return str(path.resolve())
+
+
+def detect_tools(repo_root: Path, *, home_dir: Path | None = None) -> dict[str, Any]:
+    """Locate installed impeccable assets and real browser runtimes deterministically."""
+    repo_root = repo_root.resolve()
+    home = (home_dir or Path.home()).resolve()
+
+    candidates = [
+        repo_root / ".agents" / "skills" / "impeccable",
+        repo_root / ".claude" / "skills" / "impeccable",
+        repo_root / ".skillshare" / "skills" / "impeccable",
+        home / ".agents" / "skills" / "impeccable",
+        home / ".claude" / "skills" / "impeccable",
+        home / ".config" / "skillshare" / "skills" / "impeccable",
+    ]
+    checked: list[str] = []
+    imp_info: dict[str, Any] = {"found": False, "checked_paths": checked}
+
+    for base in candidates:
+        for cand in (base, base / "impeccable"):
+            skill_md = cand / "SKILL.md"
+            checked.append(_portable_path(skill_md, repo_root))
+            if skill_md.is_file():
+                ref = cand / "reference"
+                cli = cand / "scripts" / "impeccable"
+                imp_info = {
+                    "found": True,
+                    "root": _portable_path(cand, repo_root),
+                    "skill_md": _portable_path(skill_md, repo_root),
+                    "critique_rubric": _portable_path(ref / "critique-rubric.md", repo_root)
+                    if (ref / "critique-rubric.md").is_file()
+                    else None,
+                    "audit_md": _portable_path(ref / "audit.md", repo_root)
+                    if (ref / "audit.md").is_file()
+                    else None,
+                    "audit_native_md": _portable_path(ref / "audit.native.md", repo_root)
+                    if (ref / "audit.native.md").is_file()
+                    else None,
+                    "craft_floor": _portable_path(ref / "craft-floor.md", repo_root)
+                    if (ref / "craft-floor.md").is_file()
+                    else None,
+                    "cli": _portable_path(cli, repo_root) if cli.is_file() else None,
+                    "checked_paths": checked,
+                }
+                break
+        if imp_info["found"]:
+            break
+
+    available_browsers: list[dict[str, str]] = []
+    if imp_info.get("cli"):
+        available_browsers.append({"kind": "impeccable-cli", "path": str(imp_info["cli"])})
+    for cmd in ("agent-browser", "google-chrome", "chromium", "chromium-browser", "playwright"):
+        hit = shutil.which(cmd)
+        if hit:
+            available_browsers.append({"kind": cmd, "path": hit})
+    for bin_name in ("playwright", "puppeteer"):
+        local_bin = repo_root / "node_modules" / ".bin" / bin_name
+        if local_bin.is_file():
+            available_browsers.append(
+                {"kind": f"local-{bin_name}", "path": _portable_path(local_bin, repo_root)}
+            )
+    for app_path in (
+        Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+        Path("/Applications/Chromium.app/Contents/MacOS/Chromium"),
+        Path("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
+    ):
+        if app_path.is_file():
+            available_browsers.append({"kind": "chrome-app", "path": str(app_path)})
+
+    return {
+        "impeccable": imp_info,
+        "browsers": {
+            "has_real_browser": bool(available_browsers),
+            "available": available_browsers,
+        },
+    }
+
+
+def validate_parity_report(data: dict[str, Any], location: str = "<report>") -> list[Finding]:
+    """Mechanically enforce canvas, code-parity, live-parity, and delivery verdict invariants."""
+    findings: list[Finding] = []
+    mode = str(data.get("mode", "")).strip().lower()
+    verdict = str(data.get("verdict", "")).strip()
+    verdict_low = verdict.lower()
+
+    if mode not in VALID_PARITY_MODES:
+        return [
+            Finding(
+                "invalid_parity_mode",
+                location,
+                f"Mode '{mode}' must be one of {sorted(VALID_PARITY_MODES)}",
+            )
+        ]
+    if not verdict:
+        findings.append(Finding("missing_verdict", location, "Verification report verdict is empty"))
+
+    provenance = str(data.get("impeccable_provenance", "")).strip()
+    is_canvas_pass = (
+        mode == "canvas"
+        and "paper verified" in verdict_low
+        and "blocked" not in verdict_low
+    )
+    is_converged_live = (
+        mode in ("live-parity", "delivery")
+        and "pending evidence" not in verdict_low
+        and "blocked" not in verdict_low
+        and "not delivery verified" not in verdict_low
+        and "not verified" not in verdict_low
+    )
+    if mode in ("canvas", "delivery"):
+        if not provenance or not IMPECCABLE_PROVENANCE_RE.match(provenance):
+            findings.append(
+                Finding(
+                    "missing_impeccable_provenance",
+                    location,
+                    "Canvas and delivery verification require impeccable_provenance "
+                    "('loaded <path>' or 'unavailable (<checked paths>)')",
+                )
+            )
+        elif re.match(r"^(?:impeccable:\s*)?loaded\s+", provenance, re.I) and (
+            is_canvas_pass or is_converged_live
+        ):
+            scores = data.get("impeccable_scores")
+            if not isinstance(scores, dict) or not scores:
+                findings.append(
+                    Finding(
+                        "missing_impeccable_scores",
+                        location,
+                        "When impeccable is loaded, canvas/delivery reports must include non-empty "
+                        "impeccable_scores (rubric dimension -> numeric score or per-viewport dict)",
+                    )
+                )
+
+    if mode == "canvas":
+        if any(tok in verdict_low for tok in ("delivery verified", "full agreement", "live parity")):
+            findings.append(
+                Finding(
+                    "conflated_canvas_verdict",
+                    location,
+                    f"Canvas-only verification cannot claim '{verdict}'; use 'Paper Verified (Canvas-Only — Code Not Verified)' or 'Blocked'",
+                )
+            )
+        if "paper verified" in verdict_low and "canvas-only" not in verdict_low:
+            findings.append(
+                Finding(
+                    "ambiguous_canvas_verdict",
+                    location,
+                    "Canvas verdict must explicitly state 'Canvas-Only' so it is not conflated with code parity",
+                )
+            )
+        if "paper verified" in verdict_low and "blocked" not in verdict_low:
+            p0 = int(data.get("p0", 0) or 0)
+            p1 = int(data.get("p1", 0) or 0)
+            if p0 > 0 or p1 > 0:
+                findings.append(
+                    Finding(
+                        "unresolved_blocking_findings",
+                        location,
+                        f"Cannot declare Paper Verified with unresolved blockers (p0={p0}, p1={p1})",
+                    )
+                )
+
+    if mode == "delivery" and verdict:
+        valid_delivery_verdict = (
+            ("delivery verified" in verdict_low and "converged" in verdict_low)
+            or "blocked" in verdict_low
+            or "pending evidence" in verdict_low
+        )
+        if not valid_delivery_verdict:
+            findings.append(
+                Finding(
+                    "invalid_delivery_verdict",
+                    location,
+                    f"Delivery verdict '{verdict}' must be 'Delivery Verified (CONVERGED)', 'Blocked (...)', or 'Pending Evidence (...)'",
+                )
+            )
+
+    if mode == "code-parity":
+        if any(tok in verdict_low for tok in ("delivery verified", "live parity", "full agreement")):
+            findings.append(
+                Finding(
+                    "static_claims_live_parity",
+                    location,
+                    f"Static code-parity cannot claim '{verdict}'; rendered pixels are not verified",
+                )
+            )
+
+    evidence_sources = [str(s).strip().lower() for s in data.get("evidence_sources", []) if str(s).strip()]
+    if mode in ("live-parity", "delivery"):
+        non_browser = [
+            s for s in evidence_sources if any(tok in s for tok in NON_BROWSER_EVIDENCE)
+        ]
+        has_browser_evidence = any(
+            not any(tok in s for tok in NON_BROWSER_EVIDENCE) for s in evidence_sources
+        )
+        if is_converged_live and not has_browser_evidence:
+            if non_browser:
+                findings.append(
+                    Finding(
+                        "non_browser_visual_evidence",
+                        location,
+                        f"{mode} cannot pass using non-browser evidence {non_browser}; real browser screenshots are required",
+                    )
+                )
+            else:
+                findings.append(
+                    Finding(
+                        "missing_browser_evidence",
+                        location,
+                        f"{mode} requires at least one real browser source in evidence_sources (or mark verdict 'Pending Evidence')",
+                    )
+                )
+
+    rows = data.get("rows", [])
+    if mode in ("code-parity", "live-parity", "delivery") and not rows and "pending evidence" not in verdict_low:
+        findings.append(
+            Finding("empty_parity_matrix", location, "Parity report must include at least one inspected row")
+        )
+
+    blocking_code_rows = 0
+    for idx, row in enumerate(rows, 1):
+        rloc = f"{location} :: row {idx}"
+        bucket = str(row.get("bucket", "")).strip()
+        if bucket not in VALID_LEDGER_BUCKETS:
+            findings.append(
+                Finding(
+                    "invalid_ledger_bucket",
+                    rloc,
+                    f"Bucket '{bucket}' must be one of {sorted(VALID_LEDGER_BUCKETS)}",
+                )
+            )
+        paper_ref = str(row.get("paper_ref", "")).strip()
+        if bucket != "Uncovered in Paper" and not paper_ref:
+            findings.append(Finding("missing_paper_ref", rloc, "Row requires a verified paper_ref"))
+        if bucket == "Uncovered in Paper":
+            route_blob = " ".join(
+                str(row.get(k, "") or "") for k in ("next_job", "disposition", "owner", "route", "notes")
+            ).lower()
+            if "reconcile" not in route_blob and "paper sync pending" not in route_blob:
+                findings.append(
+                    Finding(
+                        "missing_uncovered_routing",
+                        rloc,
+                        "Uncovered in Paper row must route to Reconcile or record 'Paper sync pending' "
+                        "(e.g. next_job='Reconcile', disposition='Implemented — Paper sync pending')",
+                    )
+                )
+        if mode in ("code-parity", "delivery") and bucket != "Pending Evidence":
+            code_ref = str(row.get("code_ref", "")).strip()
+            if not code_ref:
+                findings.append(
+                    Finding(
+                        "missing_code_ref",
+                        rloc,
+                        f"{mode} row requires a verified code_ref (e.g. 'src/path/File.tsx:42')",
+                    )
+                )
+        if is_converged_live and not str(row.get("live_screenshot", "")).strip():
+            findings.append(
+                Finding(
+                    "missing_live_screenshot",
+                    rloc,
+                    f"{mode} row requires a live_screenshot path (or mark verdict 'Pending Evidence')",
+                )
+            )
+        sev = str(row.get("severity", "")).strip().upper()
+        if bucket in ("Code Drift", "Missing in Code") and sev in ("P0", "P1"):
+            blocking_code_rows += 1
+
+    is_delivery_pass = (
+        mode == "delivery"
+        and ("converged" in verdict_low or "delivery verified" in verdict_low)
+        and "not verified" not in verdict_low
+        and "pending" not in verdict_low
+        and "blocked" not in verdict_low
+    )
+    if is_delivery_pass:
+        p0 = int(data.get("p0", 0) or 0)
+        p1 = int(data.get("p1", 0) or 0)
+        if p0 > 0 or p1 > 0 or blocking_code_rows > 0:
+            findings.append(
+                Finding(
+                    "unresolved_blocking_findings",
+                    location,
+                    f"Cannot declare CONVERGED with unresolved blockers (p0={p0}, p1={p1}, blocking_rows={blocking_code_rows})",
+                )
+            )
+        if data.get("automated_checks_passed") is not True:
+            findings.append(
+                Finding(
+                    "failed_automated_checks",
+                    location,
+                    "Delivery Verified (CONVERGED) requires automated_checks_passed=true",
+                )
+            )
+
+    return findings
+
+
 def _emit(findings: list[Finding], as_json: bool, extra: dict[str, Any] | None = None) -> int:
     if as_json:
         payload: dict[str, Any] = {
@@ -927,6 +1272,20 @@ def main() -> int:
     p_vc.add_argument("repo_root", type=Path, nargs="?", default=Path("."))
     p_vc.add_argument("--json", action="store_true")
 
+    p_dt = sub.add_parser(
+        "detect-tools",
+        help="Locate installed impeccable skill/CLI and available real browser runtimes.",
+    )
+    p_dt.add_argument("repo_root", type=Path, nargs="?", default=Path("."))
+    p_dt.add_argument("--json", action="store_true")
+
+    p_pc = sub.add_parser(
+        "parity-check",
+        help="Validate canvas, code-parity, live-parity, or delivery verification report JSON.",
+    )
+    p_pc.add_argument("path", type=Path)
+    p_pc.add_argument("--json", action="store_true")
+
     p_upg = sub.add_parser("upgrade-manifest", help="Upgrade Schema 1 manifest to Schema 2.")
     p_upg.add_argument("path", type=Path)
     p_upg.add_argument("--existing-label", default="v1")
@@ -952,6 +1311,21 @@ def main() -> int:
     if args.cmd == "verification-config":
         extra, findings = resolve_verification_config(args.repo_root)
         return _emit(findings, args.json, extra=extra)
+    if args.cmd == "detect-tools":
+        info = detect_tools(args.repo_root)
+        if args.json:
+            print(json.dumps(info, indent=2))
+        else:
+            imp = info["impeccable"]
+            print(f"impeccable: {'loaded ' + imp['skill_md'] if imp['found'] else 'unavailable'}")
+            browsers = [f"{b['kind']} ({b['path']})" for b in info["browsers"]["available"]]
+            print("browsers:", ", ".join(browsers) if browsers else "none found")
+        return 0
+    if args.cmd == "parity-check":
+        if not args.path.is_file():
+            return _emit([Finding("missing_file", str(args.path), f"Report not found: {args.path}")], args.json)
+        data = json.loads(args.path.read_text(encoding="utf-8"))
+        return _emit(validate_parity_report(data, str(args.path)), args.json)
     if args.cmd == "upgrade-manifest":
         added: list[dict[str, str]] = []
         for raw in args.add_target:

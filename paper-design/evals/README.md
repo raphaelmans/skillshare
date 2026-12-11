@@ -2,7 +2,7 @@
 
 Give the agent the skill and each case's `prompt` from [evals.json](evals.json). Each numbered case starts a fresh scenario. Keep `expected_output` and `expectations` with the grader. Pass a case when the response or saved artifacts support every expectation. Record the evidence for each check.
 
-Cases 1 through 18 and 20 through 22 use the supplied repository, Paper and tracker facts as fixtures. Save the agent's reply to each scenario. Case 19 exercises successive actions against local files.
+All cases except Case 19 use the supplied repository, Paper and tracker facts as fixtures. Save the agent's reply to each scenario. Case 19 exercises successive actions against local files.
 
 ## Case 19
 
