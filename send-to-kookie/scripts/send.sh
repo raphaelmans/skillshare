@@ -2,6 +2,8 @@
 set -euo pipefail
 
 GATEWAY_URL="${OPENCLAW_GATEWAY_HOOK_URL:-https://openclaw.tail903be1.ts.net/hooks}"
+INFISICAL_PROJECT_ID="${OPENCLAW_INFISICAL_PROJECT_ID:-bf936b36-912e-4fe8-888f-5a154fbdc317}"
+INFISICAL_ENV="${OPENCLAW_INFISICAL_ENV:-dev}"
 MODE="wake"
 AGENT="kookie"
 TITLE="Machine handoff"
@@ -39,7 +41,13 @@ else
 fi
 
 if [[ -z "${OPENCLAW_HOOK_TOKEN:-}" ]]; then
-  echo "Error: OPENCLAW_HOOK_TOKEN is not set. Run via 'fnox exec -- ...' or add it with 'fnox set --global OPENCLAW_HOOK_TOKEN'." >&2
+  if command -v infisical >/dev/null 2>&1; then
+    OPENCLAW_HOOK_TOKEN="$(infisical secrets get OPENCLAW_HOOK_TOKEN --projectId="$INFISICAL_PROJECT_ID" --env="$INFISICAL_ENV" --plain --silent 2>/dev/null || true)"
+  fi
+fi
+
+if [[ -z "${OPENCLAW_HOOK_TOKEN:-}" ]]; then
+  echo "Error: OPENCLAW_HOOK_TOKEN is not set and could not be fetched from Infisical (project $INFISICAL_PROJECT_ID / env $INFISICAL_ENV). Run 'infisical login'." >&2
   exit 1
 fi
 

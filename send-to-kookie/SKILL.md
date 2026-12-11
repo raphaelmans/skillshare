@@ -10,26 +10,27 @@ Push structured updates, summaries, draft posts, or T3 thread links directly fro
 ## Prerequisites
 
 - Tailscale connected to the `tail903be1.ts.net` tailnet.
-- `OPENCLAW_HOOK_TOKEN` stored in global **fnox** (`~/.config/fnox/config.toml`). Always load it via `fnox exec -- ...` or an interactive shell with `fnox activate`. Never hardcode or print the token.
+- `infisical` CLI logged in to Raphael's Infisical org (where `OPENCLAW_HOOK_TOKEN` lives in the **`toolchain`** project, `bf936b36-912e-4fe8-888f-5a154fbdc317`, `dev` & `prod`).
+  - `send.sh` automatically fetches `OPENCLAW_HOOK_TOKEN` from Infisical if it isn't already exported in the environment. Never hardcode or print the token.
 
 ## Usage
 
-Run the bundled helper script (wrap with `fnox exec --` in non-interactive shells, T3 threads, or cron):
+Run the bundled helper script directly:
 
 ```sh
 # Default: wake kookie's main chat immediately with a note or handoff
-fnox exec -- ~/.config/skillshare/skills/send-to-kookie/scripts/send.sh \
+~/.config/skillshare/skills/send-to-kookie/scripts/send.sh \
   --title "AppBuildersPH post ready" \
   --thread "https://app.t3.codes/threads/..." \
   "Drafted in FB composer with 10 slides; please capture in rethndr Obsidian vault."
 
 # Pipe a longer summary or draft from stdin
-cat LISTING.md | fnox exec -- ~/.config/skillshare/skills/send-to-kookie/scripts/send.sh \
+cat LISTING.md | ~/.config/skillshare/skills/send-to-kookie/scripts/send.sh \
   --title "Capture AppBuildersPH listing" \
   --thread "https://app.t3.codes/threads/..."
 
 # Run an isolated agent turn (e.g. for a specific specialist)
-fnox exec -- ~/.config/skillshare/skills/send-to-kookie/scripts/send.sh \
+~/.config/skillshare/skills/send-to-kookie/scripts/send.sh \
   --mode agent \
   --agent cravingsph-chief \
   --title "T3 handoff" \
