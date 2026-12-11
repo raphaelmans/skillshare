@@ -20,7 +20,7 @@ Delegate directly to the sibling `paper-design` skill so there is one source of 
 
 Enforce these non-negotiable guardrails during the run:
 
-1. **Ground existing requirements in code + verification artifacts**, never superseded Paper files. Include any active statechart/transition docs.
+1. **Ground existing requirements in code + verification artifacts**, never superseded Paper files. Include any active specs or Tear invariants.
 2. **Select explicit comparator surfaces:** canonical Design System / tokens, logos, prior canonical pages in the same section/release, and shared component families.
 3. **Use visual screenshot inspection (not static metadata alone)** with independent critic → resolver pairs per page/batch (prefer visual-strong models for drawing/critique and code-strong models for requirements inventory, honoring user model requests).
 4. **Vital flows cover 4 viewports** (`desktop`, `tablet landscape`, `tablet portrait`, `mobile ~390px`) unless the repo's design system defines a different set.
@@ -36,7 +36,7 @@ Run an independent 3-axis convergence loop against live rendered screenshots:
 
 1. **Axis 1 — Requirements & Shared-Component Inventory (code-strong auditor):**
    - Trace every route, role/persona, and **downstream consumer** of any touched shared component (enforce composition over duplicating or breaking sibling flows).
-   - Compare shipped code + verification map + active spec/statechart against rendered screens (`Covered / Partial / Missing`), explicitly checking empty, loading, error, permission, and recovery states.
+   - Compare shipped code + verification map + active spec/invariants against rendered screens (`Covered / Partial / Missing`), explicitly checking empty, loading, error, permission, and recovery states.
 2. **Axis 2 — Cross-Route & Design-System Cohesion (auditor):**
    - Compare against canonical design tokens, logos, typography, chrome, copy, and adjacent routes so fixing one screen does not diverge from sibling flows or approved Paper.
 3. **Axis 3 — Visual, Persona & Stress Critique (independent visual/UX reviewer):**

@@ -20,14 +20,14 @@ Then sort each claim: a claim is **proven** when the conversation contains the t
 
 ## Map to slice gates
 
-Decide which slices this work required from what was changed and what the user asked, not from what was run. A change to rendered UI requires `design`. A change to multi-step flows, optimistic or realtime state, caching, permissions, or payments requires `statechart`. The `Keeper` track requires `verify`; anything merged to the default branch requires `release`.
+Decide which slices this work required from what was changed and what the user asked, not from what was run. A change to rendered UI requires `design`. A change matching [tear.md](tear.md)'s `## When to run` triggers requires `tear`. The `Keeper` track requires `verify`; anything merged to the default branch requires `release`.
 
 | Slice | The conversation met the gate when it shows |
 | --- | --- |
 | `design` | An approved design or a 3-axis audit (requirements, cross-route cohesion, visual critique) ending with 0 open P0/P1 |
-| `spec` | A published spec with a Preserved Behaviors / Non-Regression list, a track, and named verification journeys, agreed before coding began |
-| `statechart` | A checked model, with every counterexample mapped to a named regression test |
-| `build` | Green static checks and tests, statechart regression tests written, 2-axis code review findings resolved |
+| `spec` | A published spec with a Preserved Behaviors / Non-Regression list, a track, Tear invariants (when applicable), and named verification journeys, agreed before coding began |
+| `build` | Green static checks and unit tests, 2-axis code review findings resolved |
+| `tear` | [tear.md](tear.md) exit gate met: real-app Tear tests exercising in-scope invariants with deterministic runs green and caught `tpbt1_…` counterexamples fixed/pinned |
 | `verify` | Live proof on the changed journeys (desktop and mobile, plus mandate stress checks) at the final commit, and the `verify-*` feature map updated for changed behavior |
 | `release` | Migrations applied, the right app deployed at the merged commit, env/secrets present, production smoke check passed |
 
@@ -41,8 +41,8 @@ Also list, outside the gate table:
 
 ## Recommend
 
-1. Pick the earliest lacking gate in pipeline order (`design` → `spec` → `statechart` → `build` → `verify` → `release`), because later proof built on a missing earlier gate is unreliable. Exception: when code is already merged or live, recommend `verify` or `release` first and list earlier gaps as follow-ups.
-2. Give the exact command with its argument, e.g. `$me-engineering statechart payment-marking`.
+1. Pick the earliest lacking gate in pipeline order (`design` → `spec` → `build` → `tear` → `verify` → `release`), because later proof built on a missing earlier gate is unreliable. Exception: when code is already merged or live, recommend `verify` or `release` first and list earlier gaps as follow-ups.
+2. Give the exact command with its argument, e.g. `$me-engineering tear payment-marking`.
 3. If three or more gates are lacking, recommend `$me-engineering full <target>` and say which slices it will skip as already met.
 4. If nothing is lacking, say so in one line and recommend nothing.
 
