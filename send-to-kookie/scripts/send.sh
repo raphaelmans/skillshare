@@ -42,7 +42,7 @@ fi
 
 if [[ -z "${OPENCLAW_HOOK_TOKEN:-}" ]]; then
   if command -v infisical >/dev/null 2>&1; then
-    OPENCLAW_HOOK_TOKEN="$(infisical secrets get OPENCLAW_HOOK_TOKEN --projectId="$INFISICAL_PROJECT_ID" --env="$INFISICAL_ENV" --plain --silent 2>/dev/null || true)"
+    OPENCLAW_HOOK_TOKEN="$(infisical secrets get OPENCLAW_HOOK_TOKEN --projectId="$INFISICAL_PROJECT_ID" --env="$INFISICAL_ENV" --plain --silent 2>/dev/null | tr -d '\r\n' || true)"
   fi
 fi
 
@@ -74,14 +74,14 @@ else
   exit 2
 fi
 
-HTTP_CODE="$(curl -sS -o /tmp/send-to-kookie-resp.$$ -w '%{http_code}' -X POST "$ENDPOINT" \
+RAW="$(curl -sS -w '\n%{http_code}' -X POST "$ENDPOINT" \
   -H "Authorization: Bearer ${OPENCLAW_HOOK_TOKEN}" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: ${IDEMPOTENCY_KEY}" \
   --data "$PAYLOAD")"
 
-RESP="$(cat /tmp/send-to-kookie-resp.$$)"
-rm -f /tmp/send-to-kookie-resp.$$
+HTTP_CODE="${RAW##*$'\n'}"
+RESP="${RAW%$'\n'*}"
 
 if [[ "$HTTP_CODE" -ge 200 && "$HTTP_CODE" -lt 300 ]]; then
   echo "OK (HTTP ${HTTP_CODE}): ${RESP}"
