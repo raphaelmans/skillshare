@@ -1,58 +1,59 @@
 ---
 name: me-engineering
-description: "Personal end-to-end engineering playbook router: run one slice (design, spec, build, tear, verify, release, offload), check for what is lacking, or full for the phase-gated pipeline."
-argument-hint: "[check|design|spec|build|tear|verify|release|offload|full] [target]"
+description: "Personal product engineering workflow. Route feedback, discovery, behavior modeling, UX audits, design, planning, implementation, verification and release. Run one slice or coordinate delivery across a project's domains."
+argument-hint: "[check|journey|stabilize|design|spec|build|tear|verify|release|offload|full] [target]"
 disable-model-invocation: true
 ---
 
-# Personal Engineering Playbook
+# Personal engineering workflow
 
-Composable engineering slices backed by one phase-gated `full` conductor. Composes your installed skills (`paper-design`, `to-spec`, `to-tickets`, `plan-with-verification`, `tear`, `implement-spec`, `tdd`, `code-review`, `impeccable`, `maintain-verification-skill`, `chief-of-product`, `t3-orchestration`, `t3-orchestrator-mode`, `t3-new`, `dev-ram-review`, and any project `verify-*` skill) without duplicating their internals.
+Use this as the entry point. Coordinate scope, sequencing, delegation and evidence. Load only the references the task needs. Keep the underlying skills unchanged.
 
-## Core invariants
+## Who decides
 
-- **Ground truth comes from shipped code, verification artifacts, and the product mandate** — never stale design links or assumptions.
-- **Keep each slice's boundary honest.** `spec` stops before coding; `build` stops before claiming live proof; `release` separates **Merged** from **Live in Production**.
-- **Single source of truth.** Load only the slice reference needed for this run; defer to sibling skills for their mechanics.
-
-## Setup
-
-Run once before executing any slice:
-
-1. **Required Tear preflight (hard gate):**
-   - Verify both the `tear` CLI (`command -v tear` or `node_modules/.bin/tear`) and the `tear` skill (already loaded in the harness skill catalog, sibling `../tear/SKILL.md`, `.skillshare/skills/tear/SKILL.md`, `.agents/skills/tear/SKILL.md`, `.claude/skills/tear/SKILL.md`, or `node_modules/@anomaly/tear/skills/tear/SKILL.md`) are available.
-   - If either is missing:
-     - On read-only `check` or no-arg menu: continue read-only and report **`Tear not installed`** as the top prerequisite gap.
-     - On any execution slice unless explicitly waived (`skip tear`): read [reference/tear.md](reference/tear.md) (`## Install`) and **hard-stop immediately**, asking the user to install Tear first (do not auto-install).
-2. **Detect repo truth (read what exists; never stall on missing optional files):**
-   - Mandate & scope: `docs/agents/product-mandate.md`, `mvp.md`
-   - Verification & deploy: `VERIFICATION.md`, `DEPLOYMENT.md`, project `verify-*` skill (e.g. `.skillshare/skills/verify-*/SKILL.md`, `.claude/skills/verify-*/SKILL.md`, `.agents/skills/verify-*/SKILL.md`)
-   - Design & tracker: `docs/agents/paper.md`, `docs/agents/issue-tracker.md` (if missing, fall back to `VERIFICATION.md` or the git remote's CLI such as `gh` / `glab` and report the fallback)
-3. **Resolve defaults (unless overridden in the prompt):**
-   - **Track:** `Keeper` (regression-free + live proof) unless the user says `prototype`.
-   - **Autonomy:** `Checkpoint` (pause after Design/Spec approval and before production merge/deploy) unless the user says `autonomous`, `cpo`, `decide for me`, or `until completion`.
-4. **Route** using the Commands table below.
-
-## Commands
-
-| Command | Phase | Purpose | Reference |
-| --- | --- | --- | --- |
-| *(no arg)* | Menu | Context-aware recommendation from repo signals; suggests 2–3 next commands without auto-running | [reference/routing.md](reference/routing.md) |
-| `check [target]` | Audit | Read-only analysis of the conversation so far: which slice gates it skipped or left unproven, which asks went unanswered, and the slice to run next | [reference/check.md](reference/check.md) |
-| `design [target]` | Design | Paper design-verification loop or rendered-UI 3-axis convergence audit (requirements, cohesion, visual critique) | [reference/design.md](reference/design.md) |
-| `spec [target]` | Plan | Mandate-aligned spec with preserved non-regressions, Tear invariants/scenarios, and verification journeys | [reference/spec.md](reference/spec.md) |
-| `build [spec]` | Build | Rebased worktree, vertical tickets, TDD, static/unit gates, and 2-axis code review | [reference/build.md](reference/build.md) |
-| `tear [target]` | Simulate | Real-app deterministic simulation, concurrency races, and PBT via Tear with shrunk `tpbt1_…` replays | [reference/tear.md](reference/tear.md) |
-| `verify [target]` | Prove | Live `verify-*` journeys, reload/recovery UX, stress/layout/PWA checks, visual sanity, and same-PR feature-map upkeep | [reference/verify.md](reference/verify.md) |
-| `release [target]` | Ship | Production reality check: migrations, deploy target, env/secrets/templates, and live seed-login smoke check | [reference/release.md](reference/release.md) |
-| `offload [target]` | Productivity | Offload heavy or concurrent slices/waves to remote threads/delegates when locally resource-limited (keeping the main thread local) | [reference/offload.md](reference/offload.md) |
-| `full [target]` | End-to-end | Phase-gated conductor running all applicable slices across fresh subagent boundaries | [reference/full.md](reference/full.md) |
+- [Chief of Product](../chief-of-product/SKILL.md) owns intake, priorities, shared rules and final product acceptance. During delivery, send feedback and new findings to [one backlog](../chief-of-product/BACKLOG.md). Answer questions and honor corrections, overrides and stop requests. Preserve unaffected work.
+- [Ask Matt](../ask-matt/SKILL.md) selects the engineering workflow for the agreed outcome. Reuse an existing plan or skill result. Pass product questions back to the CPO for a ruling and resume the current phase.
+- The project supplies domains, business rules, tracker, design system, verification skill, seeds and deployment procedure. Derive the team from the work. Carry the user's scope, stopping point, tools and team limits into every handoff.
+- In CPO mode, apply [work selection](../chief-of-product/BACKLOG.md#select-work-for-execution) before dispatch, including retries and offload. Being ready and unblocked alone never schedules a ticket.
 
 ## Routing
 
-- **No argument:** read [reference/routing.md](reference/routing.md) and present the context-aware menu; never auto-run a command.
-- **Explicit slice (`check`, `design`, `spec`, `build`, `tear`, `verify`, `release`, `offload`, `full`):** load only that slice's reference file and execute it through its exit gate.
-- **Aliases:** `gaps`, `audit`, `status`, `what's missing` → `check`; `all`, `deliver`, `ship-keeper`, `e2e` → `full`; `ui-audit`, `design-loop` → `design`; `implement` → `build`; `sim`, `mbt`, `races` → `tear`; `prove`, `qa` → `verify`; `deploy`, `prod` → `release`; `productivity`, `remote`, `parallel`, `scale-out`, `burst`, `ram` → `offload`.
-- **Natural-language request without a slice name:** pick the single matching slice and state which slice you loaded; ask once if two slices with different write scopes both fit.
-- **Explicit waivers:** honor user waivers (e.g. `prototype`, `skip design`, `skip tear`, `no rerun verification`, `spec only`) and list every waived check explicitly in the final report.
-- **Loading sibling skills:** when a slice calls any sibling skill that the harness cannot invoke directly, read its `<skill-name>/SKILL.md` (or the `tear` path resolved in Setup) and follow its steps faithfully.
+Use a direct handoff for a standalone request. Stop at its requested deliverable.
+
+- **Feedback or priorities** → [CPO intake](../chief-of-product/BACKLOG.md). Reserve Matt's `triage` for raw incoming issues.
+- **Discovery or modeling** → [discovery and behavior](reference/spec.md#discovery-and-behavior). Stop before publication for analysis alone.
+- **Verification setup or upkeep** → [project verification](reference/verify.md). **Retrospective** → [retro](../retro/SKILL.md).
+- **Existing UX** → `journey` for one task, `stabilize` for connected outcomes or `design` for a specific surface. A bare `stabilize <target>` means size-up. For size-up, go straight to the reference and stop before setup or delegation.
+- With no argument, present the [menu](reference/routing.md) and stop. Otherwise use the explicit or closest matching slice. Clarify only a material ambiguity in scope.
+
+## Setup
+
+Run once for the selected work.
+
+1. Resolve project guidance once and pass the relevant paths forward. Start with repo instructions and the product mandate. Consult MVP scope, [verification](reference/verify.md#find-the-project-workflow) or deployment guidance only for work that needs them. For tracker work use `docs/agents/issue-tracker.md` and report any supported fallback from project guidance or the git remote.
+2. Use **Keeper** with live proof unless the user specifies **Prototype**. Default to **Checkpoint** before build. For `autonomous`, `cpo`, `decide for me` or `until completion`, delegate routine decisions to the CPO. Production merge and release still require explicit authorization.
+3. Check [Tear applicability](reference/tear.md#when-to-run) and [availability](reference/tear.md#install). Continue independent planning, audits and verification setup.
+4. When Paper governs design, read `docs/agents/paper.md` if present and use [paper-design](../paper-design/SKILL.md). For code-first or no Paper, use rendered UI and skip Paper reads, edits and parity even on linked tickets. For native-only or no T3, skip T3 lookups, routing and offload.
+
+## Commands
+
+| Command | Scope and stopping point | Reference |
+| --- | --- | --- |
+| `check [target]` | Audit the conversation for unanswered asks, skipped checks and unsupported claims. Read only. | [Check](reference/check.md) |
+| `journey [entry → outcome]` | Audit one implemented task across states and transitions. Return findings before fixes. | [Journey](reference/journey.md) |
+| `stabilize [target]` | Scope connected journeys, then audit, draft or deliver only as requested. | [Stabilize](reference/stabilize.md) |
+| `design [target]` | Route a Paper job or review rendered behavior, cohesion and visual quality. | [Design](reference/design.md) |
+| `spec [target]` | Define the outcome, rules, regressions and verification plan. Stop before coding. | [Spec](reference/spec.md) |
+| `build [spec or tickets]` | Implement the approved scope with TDD and review. Report outstanding live proof. | [Build](reference/build.md) |
+| `tear [target]` | Check invariants and concurrency against real code. Report replayable failures. | [Tear](reference/tear.md) |
+| `verify [target]` | Prove user journeys and maintain the project feature map. | [Verify](reference/verify.md) |
+| `release [target]` | Separate merge, migration, deployment and live production evidence. | [Release](reference/release.md) |
+| `offload [target]` | Coordinate permitted remote work while keeping the main thread local. | [Offload](reference/offload.md) |
+| `full [target]` | Coordinate applicable phases and independent acceptance checks. | [Full](reference/full.md) |
+
+## Invocation
+
+- **Aliases.** `gaps`, `audit`, `status`, `what's missing` → `check` · `journey-audit`, `flow-audit` → `journey` · `ux-stabilization` → `stabilize` · `all`, `deliver`, `ship-keeper`, `e2e` → `full` · `ui-audit`, `design-loop` → `design` · `implement` → `build` · `sim`, `mbt`, `races` → `tear` · `prove`, `qa` → `verify` · `deploy`, `prod` → `release`.
+- When remote T3 is permitted, `productivity`, `remote`, `parallel`, `scale-out`, `burst` and `ram` route to `offload`. Parallelism within a named slice keeps that slice.
+- Honor explicit waivers such as `skip tear`. Report waived, blocked and unrun checks separately.
+- When direct invocation is unavailable, resolve the selected skill's `SKILL.md` from the project, catalog or linked source relative to this skill. Follow it within the agreed boundaries. Report unavailable capabilities and the limits of fallback evidence.

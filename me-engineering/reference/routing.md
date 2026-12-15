@@ -1,30 +1,13 @@
-# No-argument routing
+# No-argument menu
 
-Read this when `$me-engineering` is invoked with no slice argument. Build a context-aware recommendation from live repo signals and never auto-run a command.
+Inspect only the signals needed to recommend the next step. Use the current request, branch, pending changes, base, PR, active issues, mandate, verification coverage, design status, deployments and resource limits as available. Stay read-only.
 
-## Inspect signals (read-only)
+Use the [command table](../SKILL.md#commands) for individual slices. Where several routes could apply, prefer the following.
 
-1. **Git & worktree state:** current branch, dirty files, divergence from `origin/<default-branch>`, open PR if any.
-2. **Repo governance:** presence of `docs/agents/product-mandate.md`, `VERIFICATION.md`, `mvp.md`, `DEPLOYMENT.md`, `docs/agents/paper.md`, `docs/agents/issue-tracker.md`, and any project `verify-*` skill.
-3. **Active thread context:** open Spec/issue number, drawn Paper surfaces, unverified code changes, recently merged commits awaiting production confirmation, or local RAM/CPU/disk pressure with concurrent tasks ready to fan out.
+- For unclear prior work use `check`. For raw feedback or competing priorities use [CPO intake](../../chief-of-product/BACKLOG.md). Get [work selection](../../chief-of-product/BACKLOG.md#select-work-for-execution) before recommending automatic dispatch.
+- For disputed rules or uncertain transitions start with [discovery and behavior](spec.md#discovery-and-behavior). For an agreed outcome needing a plan use `spec`. For selected, ready and unblocked work use `build` with the exact scope.
+- For existing UX, distinguish one task (`journey`), connected journeys (`stabilize`) and a specific surface or Paper job (`design`).
+- For state or concurrency risks use `tear`. For a missing project verifier, live evidence or feature-map upkeep use `verify`. Check deployed status with `release` after merge.
+- Use `offload` for requested remote work or resource pressure when remote T3 is permitted. Keep ordinary parallelism within the requested slice.
 
-## Choose the top 2–3 recommendations
-
-Reason over the signals:
-
-- **Unapproved or newly drawn UI / Paper screens, or visual complaint on live UI** → `$me-engineering design <target>` (converge requirements, cross-route cohesion, and visual critique first).
-- **Exploratory idea, new feature, or bug without a governing spec** → `$me-engineering spec <target>` (capture mandate, preserved behaviors, Tear invariants if stateful, and journeys before coding).
-- **Approved spec/tickets ready to implement** → `$me-engineering build <spec>` (worktree, TDD, 2-axis code review).
-- **Stateful, concurrent, optimistic, realtime, auth, or payment logic with subtle races** → `$me-engineering tear <target>` (verify invariants directly against real code with deterministic replays).
-- **Code/PR green on unit tests & code review, but missing live browser proof or feature-map upkeep** → `$me-engineering verify <target>`.
-- **PR merged to `main`, production behavior not yet confirmed** → `$me-engineering release <target>`.
-- **Conversation already has work in progress or shipped and it is unclear which gates were skipped** → `$me-engineering check` (read-only analysis of the conversation that names the slice to run next).
-- **Local machine is resource-limited (RAM/CPU/disk) or multiple independent slices/tickets/reviews/checks can run concurrently** → `$me-engineering offload <target>` (partition local-pinned vs remote-concurrent lanes onto a linked machine and consolidate back here).
-- **Want the full regression-free pipeline end-to-end** → `$me-engineering full <target>` (or `$me-engineering full autonomous <target>` for CPO mode).
-
-## Output format
-
-1. **Signals observed** (3–4 compact bullets: branch/PR, mandate/verify presence, active spec/UI state).
-2. **Recommended next commands** (2–3 concrete commands with exact arguments and a one-line reason for each).
-3. **Full slice menu** (compact 1-line-per-slice fallback from `SKILL.md`).
-4. Stop and wait for the user to pick a command.
+Give 3–4 short observations, 2–3 specific next commands with arguments and reasons, then the compact slice menu. Stop without running a command.

@@ -1,33 +1,26 @@
-# Verify slice (`me-engineering verify`)
+# Verify (`$me-engineering verify`)
 
-Prove that the built app actually works and stayed regression-free on real rendered surfaces — then update the project's verification map in the same cycle so it never rots behind shipped behavior.
+## Find the project workflow
 
-## Steps
+Check `VERIFICATION.md` and use the [maintenance lookup](../../maintain-verification-skill/SKILL.md#pass) to locate the project's `verify-<app>` and feature map. Reuse the resolved verifier for setup, driving the product, evidence and cleanup. Confirm an isolated local target before journey writes. For read-only work, skip changes, setup writes and publication. Report proposed updates and missing proof.
 
-1. **Preflight & resource routing:**
-   - Inspect `VERIFICATION.md` and locate the project-local `verify-*` skill (e.g. `.skillshare/skills/verify-*/`, `.claude/skills/verify-*/`, `.agents/skills/verify-*/`).
-   - Check local disk/RAM/runtime preflight (for example, `VERIFICATION.md`'s minimum free-space threshold or Docker/browser health). If the local machine is constrained and a linked remote environment (e.g. `omarchy`) is available, follow [offload.md](offload.md) to push the branch and run heavy live browser verification remotely instead of skipping live checks.
-   - **Companion & browser discipline:** if a default shared DB companion reports migration history drift, leave it untouched and provision **one** isolated disposable `--test` companion. Drive live feature checks **serially** against that single companion and close idle browser sessions between feature groups to avoid memory creep.
-2. **Run live journeys (routine + regression + recovery UX):**
-   - Follow the project's `verify-*` skill and `VERIFICATION.md` proof protocol on the actual built/rendered app.
-   - Exercise:
-     - **Every journey named in the spec / Keeper tickets** across all affected personas (including cross-persona handoffs where Persona A acts and Persona B sees the result).
-     - **Affected regression journeys** from the feature map and every downstream consumer of any touched shared component.
-     - **Live UX edge cases** (cold URL entry, reload/resume, empty/last-item states, role/access UX, and user-visible error/recovery screens; concurrency, retry, and network-fault races belong in `$me-engineering tear`).
-     - **Responsive & mandate quality checklists** as applicable: desktop + mobile (`~390px`), narrow/stress (`320px`, `200%` text zoom, long content, dense lists), layout-shift (`fix-layout-shift`), UI stress (`break` / ordering stress checklist), and PWA/offline checklist.
-     - **Visual sanity check** on changed screens (never relying on `0` static detector hits alone; invoke `$me-engineering design` Rendered-UI mode if visual defects appear).
-3. **Fix & re-verify loop:**
-   - Any failing journey, visual overlap, layout shift, or broken state transition is fixed on the branch and **re-run end-to-end on the rebuilt app** (re-verify only passing unaffected journeys if scope is strictly isolated; always re-verify every failed or touched path).
-4. **Same-PR verification skill upkeep (prevent same-URL drift):**
-   - Whenever user-visible behavior, copy, states, selectors, or entry points changed — **even on an existing URL that route-coverage tests would pass** — update the affected `verify-*` feature-map files in the same PR.
-   - For release-wide audits or suspected multi-feature drift, run the sibling `maintain-verification-skill` (parallel source wave + full live pass).
-5. **Clean teardown & commit-stamped proof:**
-   - Tear down browser sessions, the verification dev server, and any disposable `--test` companion cleanly before finishing so no orphaned containers or ports linger.
-   - Record the commit SHA, executed journeys, viewports/personas tested, pass/fail counts, updated feature-map files, and any explicitly unrun physical-device / external-provider checks on the PR or spec issue.
+- If missing and authorized, [create and prove the verifier](../../create-verification-skill/SKILL.md). A successful setup run covers only its mapped path. Otherwise report the gap and use available project instructions for permitted checks.
+- Stop after setup when that is the request. For maintenance alone or authorized broad drift, run [maintenance](../../maintain-verification-skill/SKILL.md) within its edit scope. Keep product changes separate.
 
-## Exit gate
+Use isolated, realistic seeds. Where local and production test scenarios overlap, preserve equivalent personas, grants, relationships and outcomes with separate credentials and target checks. Local first sets run order. For seed changes, test both entry points against disposable targets where supported, including reruns and refusal before writes. Record gaps. Production writes require separate authorization.
 
-- Every in-scope Keeper journey, affected regression journey, and live UX edge case passes on the current commit SHA.
-- Project `verify-*` feature map updated in the same PR for any changed user-visible behavior.
-- Zero open `P0`/`P1` defects; any remaining manual/device checks explicitly listed (never hidden).
-- Offer `$me-engineering release <target>` when the user wants to ship to production.
+## Prove the selected outcomes
+
+1. Confirm the integrated revision, target, resources and isolation. Run the project’s doctor or readiness check before each session and after unexpected results. Leave shared instances intact and serialize checks that share mutable state.
+2. Independently drive every selected Keeper journey from each mapped entry point through the actual user interface, command or public API. Capture the actor, action, expected and observed outcome, and side effects. For cross-role handoffs, follow the same record into the receiving actor’s separate session.
+3. Repeat affected regression paths, including shared consumers. Cover applicable denial, empty states, interruption, reload, offline use and recovery. Reuse current [rendered review](design.md#rendered-ui) and [Tear](tear.md) results for the same revision and scope. Run missing or invalidated checks. Keep live evidence for each required target.
+4. After every attempt, including failures, clean up only resources this run created. Confirm evidence remains accessible.
+
+## Route findings
+
+- **Map drift.** Update affected guides and feature entries in the same authorized change when behavior, copy or controls change, even at an unchanged entry point. Verify the revised instructions.
+- **Harness gap.** If the behavior works but the harness cannot drive it, correct the harness within scope and rerun the path. Keep acceptance criteria intact.
+- **Failed acceptance.** Return defects to the implementing owner for authorized rework. Independently rerun failed and affected paths on the rebuilt candidate in fresh sessions.
+- **New product gap.** Report unrelated defects or proposed capabilities separately for intake. Keep them outside the current fix.
+
+Report the commit, actors, targets, relevant viewports, pass/fail counts, evidence, map changes and blocked or unrun checks. Post proof only when authorized. Accept a batch only when all selected journeys and affected regressions have current passing evidence, required independent reviews pass and no in-scope P0/P1 defects remain. Verification grants no release authority.

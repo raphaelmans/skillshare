@@ -1,63 +1,38 @@
 # Full pipeline slice (`me-engineering full`)
 
-The "everything at once" conductor: runs all applicable slices (`design` → `spec` → `build` → `tear` → `verify` → `release`) in order, enforcing **hard subagent/phase boundaries** so later stages never tempt the agent to rush earlier ones.
+Use [Setup](../SKILL.md#setup) once. Run each applicable phase through its linked exit gate. Honor the requested stopping point and record any waivers.
 
-## Modes & flags
+## Scope and authority
 
-- **Autonomy:**
-  - **Checkpoint (default):** pauses for user approval at two natural gates — **(Gate 1)** after Design/Spec is settled (before `build`), and **(Gate 2)** before merging/deploying to production (`release`).
-  - **Autonomous / CPO** (when user says `autonomous`, `cpo`, `decide for me`, or `until completion`): applies `docs/agents/product-mandate.md` and the sibling `chief-of-product` skill to settle routine product/UX decisions automatically and runs straight through `verify` to a proof-backed ready PR — pausing **only** on mandate one-way doors (customer data, money, access, external publishing, production release).
-- **Track:** `Keeper` by default; pass `prototype` to skip exhaustive live proof and feature-map upkeep.
-- **Scope auto-trimming:**
-  - Skip `design` automatically for backend-only / infra / non-UI changes.
-  - Skip `tear` automatically only when the change does not match [tear.md](tear.md)'s `## When to run` triggers (state why skipped).
-  - Run `release` only when the user asks to merge/ship/deploy to production (never silently release).
+- **Checkpoint.** Propose the batch after design and spec. Pause before build unless the user already approved it.
+- **Autonomous / CPO.** Act as [chief-of-product](../../chief-of-product/SKILL.md). Reconcile feedback at phase boundaries and [select work](../../chief-of-product/BACKLOG.md#select-work-for-execution) before dispatch. Keep reserved decisions with the owner.
+- Require explicit authorization for production merge or deployment in either mode.
 
-## Phase isolation rules (anti-premature-completion)
+## Phase handoffs
 
-1. **Never run all slices inline in one context window.** Dispatch each slice as its own phase / fresh subagent (using `t3-orchestration` / `delegate_task` or native subagents as appropriate), passing only **context pointers**:
-   - `docs/agents/product-mandate.md` and `VERIFICATION.md` paths,
-   - active spec/ticket URLs, Paper references, Tear invariant list,
-   - worktree/integration branch name,
-   - the single slice reference file (`reference/<slice>.md`) to execute.
-2. **Enforce binary gate checks between phases.** Read the completed slice's report and verify its exit gate passed before unlocking the next slice. If a gate fails, loop inside that slice rather than advancing.
-3. **Model & machine routing (honor explicit user overrides first):**
-   - Visual/Paper drawing & visual critique → visual-strong model (e.g. Gemini Neon).
-   - Code inventory, Tear tests, TDD build, code review, live verification → code-strong model (e.g. GPT Sol / Codex).
-   - Heavy live browser verification, parallel ticket builds, or concurrent reviews/checks when local disk/RAM/CPU is constrained → follow [offload.md](offload.md) to fan out onto a linked remote environment (e.g. `omarchy`) and consolidate results back here.
+Use the project's [workstreams](../../chief-of-product/BACKLOG.md#project-workstreams). Leads coordinate modeling, implementation, independent UI review and independent functional verification. Keep authors separate from reviewers. Queue reviews when capacity is limited.
+
+Give each phase a fresh context within team limits. Pass pointers to the selected tickets, exclusions, commitments, dependencies, acceptance criteria, designs, invariants, verification plan, branch and outstanding proof. Carry user limits through every handoff.
+
+Honor model preferences. For native-only work use native agents. For T3 use [its routing policy](../../t3-orchestration/reference/routing-policy.md) and [offload](offload.md) only where permitted. Prefer visual models for design and critique and coding models for engineering and verification when available.
+
+Check the phase report before advancing. Reuse evidence for the same revision, scope and conditions. Repeat missing or invalidated checks. Return failed acceptance for rework. Send new findings to intake.
 
 ## Sequence
 
-```text
-1. Setup & Scope  ──► Decide active slices, Track (Keeper/Prototype), Autonomy (Checkpoint/CPO)
-        │
-        ▼ (if UI changes)
-2. design         ──► reference/design.md (Paper design-verification or Rendered-UI 3-axis loop)
-        │             Gate: 0 P0/P1 across requirements, cohesion, visual critique
-        ▼
-3. spec           ──► reference/spec.md (mandate + non-regression + Tear invariants + journeys)
-                      Gate: Spec published + invariants & journeys captured
-        │
-        ├── [Gate 1: User approval in Checkpoint mode; auto-continue in CPO mode unless one-way door]
-        ▼
-4. build          ──► reference/build.md (rebased worktree + tickets + TDD + 2-axis code-review)
-        │             Gate: Static checks + unit tests + code-review green
-        ▼ (if stateful/concurrent per reference/tear.md)
-5. tear           ──► reference/tear.md (real-app Tear simulation, races, PBT, shrunk replays)
-        │             Gate: In-scope Tear invariants & deterministic batches green
-        ▼
-6. verify         ──► reference/verify.md (live verify-* + stress/CLS/PWA + recovery UX + map upkeep)
-        │             Gate: Commit-stamped live proof + updated feature map + 0 P0/P1 regressions
-        │
-        ├── [Gate 2: Explicit user authorization before production merge/deploy]
-        ▼ (only if user asked to ship/release)
-7. release        ──► reference/release.md (migrations + deploy target + env/templates + prod smoke)
-                      Gate: Merged, Deployed, Migrations, and Prod Smoke verified separately
-```
+| Phase | When to run |
+| --- | --- |
+| [Discovery and behavior](spec.md#discovery-and-behavior) | Resolve open decisions. Carry rules, transitions and recovery scenarios into planning. |
+| [Design](design.md) | For UI changes, settle the design direction. Keep pre-build inspection diagnostic until fixes are authorized. |
+| [Spec](spec.md) | Establish the agreed outcome and proof requirements. Locate the [project verifier](verify.md#find-the-project-workflow). Plan for any missing setup once a runnable target exists. |
+| [Build](build.md) | After checkpoint approval or CPO selection. Carry only the approved work into implementation. |
+| [Independent UI review](design.md#rendered-ui) | For UI changes, review the built interface against the agreed behavior, design and stress scenarios. Reuse current Paper delivery evidence where it covers these checks. |
+| [Tear](tear.md) | Apply the [Tear triggers](tear.md#when-to-run) and explain any skip. |
+| [Verify](verify.md) | For Keepers, prove selected journeys, handoffs and affected regressions on the integrated commit. Prototypes skip exhaustive live checks and feature-map upkeep. |
+| Acceptance | Confirm [code review](../../code-review/SKILL.md) covers the final diff and the CPO has current acceptance evidence. Where a PR is in scope, use [pr](../../pr/SKILL.md) for its body and mark ready only after required checks pass. |
+| [Release](release.md) | Only for an explicitly authorized production release. |
+| [Retro](../../retro/SKILL.md) | At the end of delivery, use the session evidence to recommend improvements to the engineering environment. Send product findings to CPO intake. Keep proposed process changes separate from the delivered scope. |
 
 ## Final report
 
-Return one compact dashboard covering every slice:
-- **Slice status table:** `design`, `spec`, `build`, `tear`, `verify`, `release` — each marked `Passed`, `Skipped (reason)`, `Waived by user`, or `Blocked (reason)`.
-- **Artifacts produced:** spec/PR links, Paper references, Tear test files & `tpbt1_…` replays (if any), commit-stamped verification proof, updated `verify-*` files.
-- **Open gates / remaining items:** any one-way doors, manual/device checks, or `release` awaiting user authorization.
+Mark each phase `Passed`, `Skipped (reason)`, `Waived by user` or `Blocked (reason)` for the selected scope. Link the spec, PR, applicable designs, Tear tests and replays, commit-stamped proof and verification map updates. List remaining work, reserved decisions, missing checks and any pending release authorization.
