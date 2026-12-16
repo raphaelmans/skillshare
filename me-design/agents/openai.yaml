@@ -1,0 +1,4 @@
+interface:
+  display_name: "Me Design"
+  short_description: "Tool-agnostic UI inventory, scope sizing, live review, and design verification"
+  default_prompt: "Use $me-design verification to audit the live rendered UI against business requirements, visual cohesion, and impeccable standards, and fix P0/P1 issues."

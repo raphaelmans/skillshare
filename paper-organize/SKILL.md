@@ -5,15 +5,15 @@ description: Non-destructively reorganize and group Paper files, page lists, div
 
 # Paper Organize
 
-Reorganize Paper files cleanly and non-destructively so every page list, canvas grid, row header, and layer tree reads like an intentional design board—without breaking any existing `fileId/pageId/nodeId` links held in manifests, design inventories, Specs, or Tickets.
+Reorganize Paper files cleanly and non-destructively so every page list, canvas grid, row header, and layer tree reads like an intentional design board—without breaking any existing `fileId/pageId/nodeId` links held in issue-tracker Specs or Tickets.
 
 ## Non-Destructive Contract
 
-Every mutation in this skill preserves design identity and repo links:
+Every mutation in this skill preserves design identity and tracker links:
 
 - **Never delete** existing screen artboards or component frames.
 - **Never edit** internal UI content or styling inside existing screens or component frames.
-- **Never move existing artboards across pages** unless the user explicitly asks to merge or split pages—keeping each artboard on its original `pageId` with its original `nodeId` ensures links in `docs/agents/paper.md`, `docs/agents/design-inventory/*.md`, and issue trackers stay valid.
+- **Never move existing artboards across pages** unless the user explicitly asks to merge or split pages—keeping each artboard on its original `pageId` with its original `nodeId` ensures links in issue-tracker Specs and Tickets stay valid.
 - **Use identity-preserving tools only:** `update_styles` (`left`, `top`) to reposition existing artboards, `move_nodes` to reorder root children within each page, `arrange_pages` to order pages and dividers, `update_pages` to standardize page titles and icons, and `create_artboard` + `write_html` solely for lightweight row-header banners (`Row <N> — <Title>`).
 - **Reuse existing row banners** where a page already has `Row N — ...` headers (reposition with `update_styles`, update text with `set_text_content`, rename with `rename_nodes`) instead of creating duplicates.
 
@@ -21,7 +21,7 @@ Every mutation in this skill preserves design identity and repo links:
 
 ### 1. Resolve targets & respect the remote 4-file cap
 
-Resolve target Paper files from (1) explicit Paper URLs/IDs in the user's request, or (2) `docs/agents/paper.md` if present; ask if unclear.
+Resolve target Paper files in order: (1) explicit Paper URLs/IDs in the user's request, (2) an explicitly referenced Spec/UI Ticket (`## Design`), (3) recent conversation links, (4) unambiguous open Specs in `docs/agents/issue-tracker.md` (skip if unconfigured or closed/archived), or ask if unclear; never guess active/recent/selection/`list_files`.
 
 Call `get_guide({ topic: "paper-mcp-instructions" })` once per session before other Paper calls, and always pass explicit `fileId` and `pageId` on every call.
 
@@ -90,13 +90,6 @@ Before creating any banner text, call `get_font_family_info` for the file's prim
 4. Spot-check at least one row banner per file with `get_screenshot` to verify crisp typography, badge alignment, and clean rounded corners.
 5. Call `finish_working_on_nodes({ fileId })` on every touched file.
 
-### 7. Optional manifest sync (only if repo tracks `docs/agents/paper.md`)
-
-When working inside a repository that maintains `docs/agents/paper.md`:
-
-- Update the touched target rows' `Inspected` date and refresh `## Pages` `Notes` with the updated Paper page titles and row/artboard counts while keeping canonical `Page` names intact (never add `Sketch` pages to the manifest).
-- Validate with `paper_validate.py manifest docs/agents/paper.md` and `paper_validate.py verification-config .`.
-
 ## Reporting
 
 Report concisely without exposing raw Paper node IDs in prose:
@@ -104,4 +97,3 @@ Report concisely without exposing raw Paper node IDs in prose:
 - Updated page list (with dividers, icons, and count of any `Empty · delete` pages corralled at the bottom)
 - Per-page row summary (row count, preserved artboard count, banner count, overlap audit result: `0 overlaps`)
 - Safety confirmation (0 deletions, 0 cross-page moves, 0 internal UI edits, `finish_working_on_nodes` completed)
-- Manifest validation result, if `docs/agents/paper.md` was updated.

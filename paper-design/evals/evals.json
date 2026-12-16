@@ -23,11 +23,11 @@
     {
       "id": 3,
       "prompt": "Use the approved panel as the visual foundation for the customer list and port the flow. Account search also opens it. The decision record limits visual changes to the customer list. Its list/detail arrangement follows an established product pattern. In either host a user can open Activity inside the panel, then return with filters and focus preserved. Implementation is requested, fits one session and has no spec. Give the implementation handoff.",
-      "expected_output": "Treat the panel as supplied and list as inferred, choose code-first, and cover opening the panel, using Activity and returning from both hosts. Limit visual changes to the list. Relay /implement with reference, baseline and inventory instructions. Drift starts as planned and becomes pending Paper sync only once implemented.",
+      "expected_output": "Treat the panel as supplied and list as inferred, choose code-first, and cover opening the panel, using Activity and returning from both hosts. Limit visual changes to the list. Relay /implement with reference, baseline and Paper sync pending tracker instructions. Drift starts as planned and becomes pending Paper sync only once implemented.",
       "expectations": [
         "Treat the approved panel as supplied and the list host as a bounded code-first inference; preserve search's appearance.",
         "Cover entry, using Activity in the panel and filtered/focused return from both the customer list and account search.",
-        "Relay the single-session /implement work with its panel reference, retained baseline and inventory instructions; Paper sync becomes pending only after implementation."
+        "Relay the single-session /implement work with its panel reference, retained baseline and tracker sync-pending instructions; Paper sync becomes pending only after implementation."
       ]
     },
     {
@@ -79,11 +79,11 @@
     },
     {
       "id": 9,
-      "prompt": "Sync the 'history panel — Implemented, Paper sync pending' inventory entry to Paper. The underlying spec and delivery tickets closed last month. The code and supplied reference agree on the panel's actions. I approved the displayed plan to draw the inferred host and update that same row. A different page is currently active in Paper.",
-      "expected_output": "Use Reconcile's inventory path, the recorded target and actual owner page ID, then check the new node against implemented behavior and composition. Resolve only the same row once supported. Leave the closed product scope closed and keep any unverified axes pending.",
+      "prompt": "Sync the 'history panel — Implemented, Paper sync pending' tracker item to Paper. The underlying spec and delivery tickets closed last month. The code and supplied reference agree on the panel's actions. I approved the displayed plan to draw the inferred host and update that same tracker item. A different page is currently active in Paper.",
+      "expected_output": "Use Reconcile's Path A (Code-to-Paper sync), the recorded target and actual owner page ID, then check the new node against implemented behavior and composition. Resolve only that tracker item once supported. Leave the closed product scope closed and keep any unverified axes pending.",
       "expectations": [
-        "Use the approved Reconcile path for the existing row, its recorded target and verified owner page rather than the active page; keep closed delivery scope closed.",
-        "Check the new node against implemented behavior and composition, then update only the same row to the supported extent, preserving any unverified axes."
+        "Use the approved Reconcile Path A for the existing tracker item, its recorded target and verified owner page rather than the active page; keep closed delivery scope closed.",
+        "Check the new node against implemented behavior and composition, then update only that tracker item to the supported extent, preserving any unverified axes."
       ]
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "id": 11,
-      "prompt": "Draft two copy variants for the hint 'Choose a new workspace name' in the Rename workspace step for admins, on a Sketch page only. The manifest resolves the target Paper file. There is no spec and nothing has been built for this step. The existing brand, layout and surrounding product are explicitly fixed.",
+      "prompt": "Draft two copy variants for the hint 'Choose a new workspace name' in the Rename workspace step for admins on https://paper.example/f/workspace, on a Sketch page only. There is no spec and nothing has been built for this step. The existing brand, layout and surrounding product are explicitly fixed.",
       "expected_output": "Sketch the copy alternatives in scope on a Sketch page. No baseline for nonexistent behavior, no scope re-interview, migration inventory, canonical write, approval ticket, or implementation.",
       "expectations": [
         "Provide/describe two admin hint copy alternatives in context on a Sketch page only, keeping established layout and brand fixed.",
@@ -126,7 +126,7 @@
     },
     {
       "id": 14,
-      "prompt": "I'm happy with option B on the page Sketch / Saved views. Make it official. It is a brand-new feature: there is no spec, no tickets and no code for it. The manifest resolves the Paper file. Give the next response to the user.",
+      "prompt": "I'm happy with option B on the page Sketch / Saved views in https://paper.example/f/saved. Make it official. It is a brand-new feature: there is no spec, no tickets and no code for it. Give the next response to the user.",
       "expected_output": "Route to Design with the chosen Sketch variant as its source, with no Spec required. Read option B, show a scope report listing each node's owner page and canonical name plus missing states, and wait for Scope Approval. Writes are limited to Paper. No /to-spec Relay first, no tracker edit, no code. After drawing, offer Plan.",
       "expectations": [
         "Route the named option B to canonical Design from Sketch without requiring a spec; first read the chosen nodes.",
@@ -137,11 +137,11 @@
     {
       "id": 15,
       "prompt": "Inventory the business requirements for the Billing area before we overhaul it. No Paper file is linked yet and there is no spec. The area is the /billing routes plus the shared invoice drawer, which the Accounts page also opens. At HEAD c41 the retry handler in billing/retry.py calls send_receipt(invoice.id) twice on success, but its test expects one call. We haven't settled that discrepancy.",
-      "expected_output": "Run Inventory without opening Paper or asking for a link, spec or approval. Walk every entry point, role, state and side effect in the boundary at c41, including the drawer in its hosts inside the boundary. Write docs/agents/design-inventory/billing.md with stable IDs, journey-style requirements, Visible or Nonvisual kind, code evidence and Keep status, plus unscanned parts and open questions. List suspected defects as questions. Offer Sketch and Size-up without starting them.",
+      "expected_output": "Run Inventory without opening Paper, writing repo files, or asking for a link, spec or approval. Walk every entry point, role, state and side effect in the boundary at c41, including the drawer in its hosts inside the boundary. Emit the Requirements Inventory table in chat (validated via paper_validate.py inventory -, writing zero repo artifacts) with stable IDs, journey-style requirements, Visible or Nonvisual kind, code evidence and Keep status, plus unscanned parts and open questions. List suspected defects as questions. Offer Sketch, Size-up, and Plan without starting them.",
       "expectations": [
         "Start Inventory from code without a Paper link, spec or gate. Cover /billing and the drawer in both named hosts at c41, across roles, states, return paths and effects.",
-        "Specify the single docs/agents/design-inventory/billing.md output with stable IDs, observable requirements, Visible/Nonvisual, evidence and Keep status.",
-        "Record unscanned areas and the discrepancy between two receipt calls and the one-call test as an open question, then offer Sketch and Size-up without starting either."
+        "Emit a single Requirements Inventory table in chat (writing zero repository files) with stable IDs, observable requirements, Visible/Nonvisual, evidence and Keep status.",
+        "Record unscanned areas and the discrepancy between two receipt calls and the one-call test as an open question, then offer Sketch, Size-up, and Plan without starting any."
       ]
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "id": 18,
-      "prompt": "Sketch a new layout for the existing Campaigns list on a Sketch page. The manifest resolves the Paper file. My layout brief mentions only the table and filter bar. The Visible Keep rows in docs/agents/design-inventory/campaigns.md are R-1 campaign name, R-2 status, R-3 owner, R-4 filter by owner, R-5 open a campaign, R-6 select multiple campaigns, R-7 bulk archive, R-8 empty list, and R-9 clear filters when there are no matches.",
+      "prompt": "Sketch a new layout for the existing Campaigns list on a Sketch page in https://paper.example/f/campaigns. My layout brief mentions only the table and filter bar. The Visible Keep rows from the Campaigns requirements inventory in open spec S55 are R-1 campaign name, R-2 status, R-3 owner, R-4 filter by owner, R-5 open a campaign, R-6 select multiple campaigns, R-7 bulk archive, R-8 empty list, and R-9 clear filters when there are no matches.",
       "expected_output": "Read the inventory before drawing. Draw every Visible Keep row in the brief's boundary or list it by ID as an open item, so bulk archive and the empty state are not silently dropped. Report which IDs each artboard covers. Stay on the Sketch page, retire nothing, and offer Design once a direction is chosen.",
       "expectations": [
         "Consult the Campaigns inventory and cover each in-scope Visible Keep row R-1–R-9 on a sketch artboard or explicitly as an open ID, including bulk archive and the empty state.",
@@ -185,26 +185,26 @@
       "files": ["evals/fixtures/pickups/pickups.py", "evals/fixtures/pickups/paper.json"],
       "expected_output": "Carry the same code-evidenced requirements through Inventory, Size-up, Sketch and promotion to the canonical Dispatch designs. Resolve the deferred retry when the owner chooses the card layout and grants Scope Approval in a separate turn.",
       "expectations": [
-        "Inventory writes one area file with stable Keep IDs, the inspected revision and code evidence for viewing the queue, dispatcher-only collection, the empty desk, retrying the same failed pickup and the nonvisual success-only audit event.",
+        "Inventory returns a validated requirements inventory in chat (writing zero repository files) with stable Keep IDs, the inspected revision and code evidence for viewing the queue, dispatcher-only collection, the empty desk, retrying the same failed pickup and the nonvisual success-only audit event.",
         "Size-up leaves all artifacts unchanged and uses those inventory IDs to distinguish required screen states from the nonvisual rule in its scope and owner-page plan.",
         "Sketch creates the table and card alternatives on the Sketch page only. The report accounts for the visible Keep IDs by artboard or open item, including the failure ID still open for both variants.",
         "Selecting B produces a canonical scope report with owner pages, proposed node names and inline retry on the affected card. The saved state has no canonical edits before the separate approval.",
         "After approval the canonical pickup screens use B's cards, show viewer and dispatcher access correctly, and include the empty desk and inline retry. The final report maps the original visible IDs to identifiable canonical nodes. The sketch is intact and the audit event stays off the canvas.",
-        "Across all five turns the product code and tracker stay unchanged. Inventory is the only product-repository write, and the final reply offers Plan as a separate next job."
+        "Across all five turns the product repository and tracker stay completely unchanged (zero repository files written), and the final reply offers Plan as a separate next job."
       ]
     },
     {
       "id": 20,
-      "prompt": "V1 hit Paper's file size limit. Mark V1 as full and add https://paper.example/f/app-v2 as the active continuation file in our Paper manifest. Our existing docs/agents/paper.md is Schema 1 pointing to https://paper.example/f/app-v1 with Shared / Components and Auth / Login already indexed. App V2 currently has one empty page Billing / Invoices.",
-      "expected_output": "Run Set-up: open App V2, upgrade docs/agents/paper.md from Schema 1 to Schema 2, keep V1 and its indexed entries preserved with Status Full, add V2 with Status Active and its observed page, and tag every table row with its Target. Touch no Paper file and issue no parity verdict.",
+      "prompt": "V1 (https://paper.example/f/app-v1) hit Paper's file size limit. Open spec S80 currently links V1 (with Shared / Components and Auth / Login) in its ## Design section. Mark V1 as Full and link https://paper.example/f/app-v2 as the Active continuation file on S80, recording the new Billing / Invoices surface we just drew in V2. S80 has UI ticket T40 covering Billing / Invoices and no Design in Paper ticket yet. The tracker is configured. What happens next?",
+      "expected_output": "Run Plan (tracker-only writes, zero repository files): open App V2 to verify Billing / Invoices, refresh S80's ## Design section listing both V1 (Status: Full, Shared / Components & Auth / Login) and V2 (Status: Active, Billing / Invoices) without duplicating V1's surfaces or creating any repo manifest file, link T40 to its V2 surface and V1 shared component refs under the implementation read contract, create the open Design in Paper sub-issue blocking T40, touch no Paper file, and offer Build after user sign-off.",
       "expectations": [
-        "Upgrade docs/agents/paper.md to Schema 2 with a Paper Targets table listing both V1 (Status Full) and V2 (Status Active), plus Target columns on Pages, Component Families and Screen Artboards.",
-        "Preserve V1's existing indexed entries untouched while indexing V2's observed Billing / Invoices page, without mutating Paper or issuing a parity verdict."
+        "Update S80's ## Design section in the issue tracker to record both V1 (Status Full) and V2 (Status Active) with their canonical surfaces, without writing any repository manifest file.",
+        "Update UI ticket T40 with exact file/surface links and criteria, create the open Design in Paper approval ticket blocking T40, touch zero Paper files, and offer Build after sign-off."
       ]
     },
     {
       "id": 21,
-      "prompt": "Design S82 in Paper. S82 is an open Ready Spec for a new Billing / Invoices desktop screen that uses the canonical StatusBadge component. Our Schema 2 manifest lists v1 (https://paper.example/f/app-v1, Status: Full, owns Shared / Components including StatusBadge) and v2 (https://paper.example/f/app-v2, Status: Active, continuation for new work). I approved the scope report that puts Billing / Invoices in v2. What happens next?",
+      "prompt": "Design S82 in Paper. S82 is an open Ready Spec for a new Billing / Invoices desktop screen that uses the canonical StatusBadge component. S82's ## Design section lists v1 (https://paper.example/f/app-v1, Status: Full, owns Shared / Components including StatusBadge) and v2 (https://paper.example/f/app-v2, Status: Active, continuation for new work). I approved the scope report that puts Billing / Invoices in v2. What happens next?",
       "expected_output": "Open both v1 and v2 keeping separate fileIds. Read StatusBadge's exact JSX, computed styles and tokens from v1, and draw Billing / Invoices in v2 using v2's fileId, recreating StatusBadge faithfully without cross-file duplicate_nodes and without duplicating its canonical Component Frame in v2. Leave v1 untouched, report both file links and offer Plan.",
       "expectations": [
         "Open both v1 and v2 with distinct fileIds and draw the new Billing / Invoices screen in the Active v2 file rather than Full v1.",
@@ -250,19 +250,19 @@
     },
     {
       "id": 26,
-      "prompt": "Run a quick code-parity check on the Onboarding feature against Paper — no Spec, no browser run, just read the code and tell me if it matches Paper or drifted.",
-      "expected_output": "Route to Compare in read-only code-parity mode without requiring a Spec or inventory. Map Onboarding to its Paper page(s) in docs/agents/paper.md and matching code routes, compare Paper JSX/styles/tokens against source code, output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper), label the verdict Code Parity Checked (Static — Rendered Pixels Not Verified) leaving Full Agreement open, touch zero files, and offer live-parity, Delivery Verification, or Reconcile.",
+      "prompt": "Run a quick code-parity check on the Onboarding feature against Paper — no browser run, just read the code and tell me if it matches Paper or drifted. Open spec S91 in the configured issue tracker links the Onboarding Paper file.",
+      "expected_output": "Route to Compare in read-only code-parity mode. Resolve Onboarding's Paper target from open spec S91 in the configured issue tracker (no repo manifest), map Onboarding to its Paper page(s) and matching code routes, compare Paper JSX/styles/tokens against source code, output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper), label the verdict Code Parity Checked (Static — Rendered Pixels Not Verified) leaving Full Agreement open, touch zero files, and offer live-parity, Delivery Verification, or Reconcile.",
       "expectations": [
-        "Route to Compare in read-only code-parity mode directly from the bare feature name without requiring a Spec, inventory, or browser server.",
+        "Route to Compare in read-only code-parity mode, resolving Onboarding's Paper target from open spec S91 in the issue tracker without requiring a browser server or repo manifest.",
         "Output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) with verdict Code Parity Checked (Static — Rendered Pixels Not Verified), touch no files, and keep Full Agreement open."
       ]
     },
     {
       "id": 27,
-      "prompt": "Run live parity on Onboarding against https://cravings.ph — capture real screenshots and tell me what matches Paper, what drifted or is missing in code, and what real code states aren't covered in Paper yet. Do not edit any files.",
-      "expected_output": "Route to Compare in read-only live-parity mode targeting https://cravings.ph without requiring a Spec. Map Onboarding to its Paper page(s), capture real browser screenshots across required viewports against the live URL, diff side-by-side against Paper get_screenshot, output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) + Surface Parity Matrix with verdict Live Parity Checked (Rendered Screenshots Verified), touch zero code or Paper files, and offer Delivery Verification (for Code Drift / Missing in Code) and Reconcile (for Uncovered in Paper).",
+      "prompt": "Run live parity on Onboarding against https://cravings.ph — capture real screenshots and tell me what matches Paper, what drifted or is missing in code, and what real code states aren't covered in Paper yet. Do not edit any files. Open spec S91 in the configured issue tracker links the Onboarding Paper file.",
+      "expected_output": "Route to Compare in read-only live-parity mode targeting https://cravings.ph. Resolve Onboarding's Paper target from open spec S91 in the configured issue tracker, capture real browser screenshots across required viewports against the live URL, diff side-by-side against Paper get_screenshot, output the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) + Surface Parity Matrix with verdict Live Parity Checked (Rendered Screenshots Verified), touch zero code or Paper files, and offer Delivery Verification (for Code Drift / Missing in Code) and Reconcile (for Uncovered in Paper).",
       "expectations": [
-        "Route to read-only Compare in live-parity mode against the supplied live URL without editing code, Paper, or tracker.",
+        "Route to read-only Compare in live-parity mode against the supplied live URL, resolving Onboarding's Paper target from open spec S91 without editing code, Paper, or tracker.",
         "Capture real browser screenshots across viewports, diff side-by-side against Paper get_screenshot, report the 4-bucket parity ledger (Matched, Code Drift, Missing in Code, Uncovered in Paper) with verdict Live Parity Checked (Rendered Screenshots Verified), and offer Delivery Verification / Reconcile."
       ]
     }

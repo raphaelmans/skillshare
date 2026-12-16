@@ -33,7 +33,7 @@ Run once for the selected work.
 1. Resolve project guidance once and pass the relevant paths forward. Start with repo instructions and the product mandate. Consult MVP scope, [verification](reference/verify.md#find-the-project-workflow) or deployment guidance only for work that needs them. For tracker work use `docs/agents/issue-tracker.md` and report any supported fallback from project guidance or the git remote.
 2. Use **Keeper** with live proof unless the user specifies **Prototype**. Default to **Checkpoint** before build. For `autonomous`, `cpo`, `decide for me` or `until completion`, delegate routine decisions to the CPO. Production merge and release still require explicit authorization.
 3. Check [Tear applicability](reference/tear.md#when-to-run) and [availability](reference/tear.md#install). Continue independent planning, audits and verification setup.
-4. When Paper governs design, read `docs/agents/paper.md` if present and use [paper-design](../paper-design/SKILL.md). For code-first or no Paper, use rendered UI and skip Paper reads, edits and parity even on linked tickets. For native-only or no T3, skip T3 lookups, routing and offload.
+4. When Paper governs design, use [paper-design](../paper-design/SKILL.md) (passing any Paper links already in the request or loaded Spec/Ticket). For code-first or no Paper, use [me-design](../me-design/SKILL.md) against the rendered UI and skip Paper reads, edits and parity even on linked tickets. For native-only or no T3, skip T3 lookups, routing and offload.
 
 ## Commands
 
