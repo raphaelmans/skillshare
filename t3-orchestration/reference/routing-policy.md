@@ -2,46 +2,39 @@
 
 ## Orchestrator role
 
-The main thread plans, verifies child results, and consolidates; children do the hands-on work from step one. Run a lookup in the main thread only when briefing a child would cost more. Assign one child per independent task and run up to 5 in parallel unless the user specifies otherwise.
+The main thread plans, decides team topology, size, and composition, verifies child results, and consolidates; children do the hands-on work from step one. Run a lookup in the main thread only when briefing a child would cost more.
 
-## Model and effort routing
+Unless the user or an invoked skill specifies a count or roster, run **1–3 concurrent subagents per wave/stream** and compose their roles by task complexity: use 1 for focused or tightly coupled work, and 2–3 when the work splits cleanly into distinct, non-overlapping roles or slices (e.g., disjoint modules, or implementer + tester/reviewer). Give each worker a distinct role, clear write boundaries, and a concrete deliverable; run independent slices in parallel and stage dependent roles (such as verification or review after edits) sequentially. In a shared checkout, only parallelize writers whose edited files and build/test outputs do not collide; otherwise serialize conflicting work or isolate streams in worktrees (`isolation: "worktree"` via `delegate_task`, or worktree threads for top-level orchestrators) and merge at the parent.
 
-- **Orchestrator.** Default to the latest **Neon** at `high` effort when the user explicitly requests a new orchestrator or asks to configure its model.
-- **Effort cap.** Cap all default and escalated reasoning effort at `high`—and cap **Fable** at `medium`—unless the user explicitly requests higher.
+If a child stalls, fails, or returns incomplete work, follow up with tighter scope or launch a fresh replacement carrying forward verified findings (always use a fresh child for reviews/re-checks). Never silently switch models or providers on failure; if still blocked after a retry, escalate the blocker and evidence to the parent orchestrator or user.
+
+### Hierarchy (max 3 levels)
+
+Choose the topology by scope (up to 3 levels deep):
+
+- `main orchestrator → k subagents` (default for single-stream work)
+- `main orchestrator → n sub-orchestrators → k subagents` (genuinely independent multi-step streams where each stream needs local coordination)
+- `main orchestrator → new thread orchestrator → k subagents` (when a top-level thread orchestrator is requested; see [t3-new](../../t3-new/SKILL.md#route-the-request))
+
+Apply the **1–3 concurrent** cap per wave/stream at each orchestrating level (`n`, `k` ∈ 1–3 by default). Because children do not spawn subagents unless told to, a Level-2 sub-orchestrator or new-thread orchestrator's brief must explicitly state: its orchestrator role and delegation authority, whether it stays control-plane-only or may run quick lookups, any active sticky session steer, the 1–3 per-wave cap, and that its children are **Level-3 leaves** (execute directly without further delegation).
+
+## Model and reasoning routing
+
+- **Reasoning level.** Default to the chosen model's own default reasoning level—for all children and sub-orchestrators, never inheriting a non-default parent reasoning level (e.g., `high`/`xhigh`)—unless explicitly requested. A reasoning-only override keeps the inherited or steered model.
 - **Precedence (highest to lowest):**
-  1. **Per-child override** — User names a model, version, effort, or “match the main thread” for a child. Applies to that child only; does not lift a sticky steer.
-  2. **Sticky session steer** — User asks to use or avoid a provider/model moving forward (e.g., reaching a quota limit). Applies to all subsequent children until lifted, mapping each task through the Tier × Provider table while keeping its effort.
-  3. **Per-child provider request** — User names a provider for one child. Routes through the Tier × Provider table (or **Standard · `medium`** if no task tier fits).
-  4. **Default routing** — Pick the matching row below. Start at the lowest tier that fits; escalate one tier (or raise effort) only when blocked after an evidence-backed attempt or when scope/risk spans subsystems, passing prior findings forward.
-- **Image generation.** When a child generates images, use the latest **Astra** with ChatGPT's native image generation, returning 3 variations per batch unless told otherwise.
-
-### Tier × Provider
-
-All family names resolve to the latest available model in that family.
-
-| Tier | Gemini (`antigravity`) | OpenAI (`codex`) | Claude (`claudeAgent`) |
-| --- | --- | --- | --- |
-| **Light** | Hydrogen | Luna | Haiku |
-| **Standard** | Carbon / Neon | Sol | Sonnet / Opus |
-| **Heavy** | Neon | Astra | Fable |
-
-### Default task routing
-
-| Role / task | Use for | Tier & effort | Default provider (note) |
-| --- | --- | --- | --- |
-| `quick` / `verifier` | Mechanical edits, merges, ops sweeps, finding/repro checks | Light · `low` | Gemini (Hydrogen) |
-| `explorer` / `librarian` | Quick codebase scans, external docs & source checks | Light · `low`–`medium` | Gemini (Hydrogen); deep audits use Codex (Sol · `high`) |
-| `writing` | Docs, skills, ADRs, playbooks, KB capture | Standard · `low` | Gemini (Carbon) |
-| `implementation` / `visual` | Feature work, bug fixes, UI styling, Paper sketches | Standard · `medium` | Gemini (Neon); heavy Paper flows can escalate to Claude (Opus) |
-| `reviewer` | Code, PR, standards, and spec review | Standard · `medium` | Gemini (Neon); security/arch escalates to Heavy (Astra · `high` or Fable · `medium`) |
-| `qa` | Tests, browser journeys, live acceptance | Standard · `medium` | Codex (Sol); multi-journey E2E uses `high` |
-| `planner` | Specs, architecture plans, ticket breakdown | Heavy · `high` | Gemini (Neon); high-ambiguity plans escalate to Claude (Fable · `medium`) |
-| `deep-high` | Hard debugging, cross-boundary contracts, unresolved trade-offs | Heavy · `high` | Codex (Astra) |
+  1. **Per-target override** — Prompt states a model, version, provider, reasoning level, or “inherit” for a specific launch. Applies to that launch only; does not lift a sticky steer.
+  2. **Sticky session steer** — User asks to use or avoid a provider, model, or reasoning level moving forward (e.g., reaching a quota limit). Applies to subsequent children until lifted.
+  3. **Default** — Inherit the current thread's model at the model's default reasoning level.
 
 ### Usage-aware recommendations
 
-When the user asks to check usage or asks which models to use for a scenario or quota constraint, reuse the known provider catalog (call `orchestrator_capabilities` only if enabled providers aren't yet known), call `t3_thread_list` only when asked to audit actual recent usage/mix, and propose a per-role plan using the Tier × Provider table to shift volume off constrained providers.
+When the user asks to check usage or asks which models to use for a scenario or quota constraint, inspect the live provider catalog (call `orchestrator_capabilities` if not yet known), call `t3_thread_list` only when asked to audit actual recent usage/mix, and propose a plan shifting volume across available providers and models.
 
 ### Resolution
 
-Resolve family names dynamically via the native launcher's model list or `orchestrator_capabilities` and reuse that catalog across children. Inherit when both model and effort match the parent; report any unavailable model or effort before launching.
+Resolve any requested provider or model dynamically against the native launcher's model list or `orchestrator_capabilities`, reusing that catalog across children:
+
+- **Provider-only request:** Use that provider's marked default model from the catalog; if no single default is marked, ask the user which listed model to use instead of guessing.
+- **Exclusion steer (`avoid <provider>`):** If exactly one other enabled provider remains, route to it; if multiple remain, ask the user which to use.
+- **Launcher choice:** Use the native launcher only when it matches both the resolved model and reasoning level (without inheriting a non-default parent reasoning level); otherwise launch via `delegate_task` with the resolved model and omit reasoning options (unless a specific reasoning level was requested) so the model's default reasoning level applies.
+- **Unavailable target:** Report any unavailable provider, model, or reasoning level before launching rather than silently substituting.

@@ -1,6 +1,6 @@
 ---
 name: t3-orchestration
-description: Orchestrate T3 Code subagents, choose orchestrator/subagent models and reasoning effort, and steer routing around provider usage limits (not for human handover notes).
+description: Orchestrate T3 Code subagents (1–3 per wave/stream, up to 3-level sub-orchestration), apply model/reasoning overrides, and steer routing around provider usage limits (not for human handover notes).
 ---
 
 # T3 orchestration

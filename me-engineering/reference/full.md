@@ -14,7 +14,7 @@ Use the project's [workstreams](../../chief-of-product/BACKLOG.md#project-workst
 
 Give each phase a fresh context within team limits. Pass pointers to the selected tickets, exclusions, commitments, dependencies, acceptance criteria, designs, invariants, verification plan, branch and outstanding proof. Carry user limits through every handoff.
 
-Honor model preferences. For native-only work use native agents. For T3 use [its routing policy](../../t3-orchestration/reference/routing-policy.md) and [offload](offload.md) only where permitted. Prefer visual models for design and critique and coding models for engineering and verification when available.
+Honor model preferences. For native-only work use native agents. For T3 use [its routing policy](../../t3-orchestration/reference/routing-policy.md) and [offload](offload.md) only where permitted. When the user requests specialized models, prefer visual models for design and critique and coding models for engineering and verification.
 
 Check the phase report before advancing. Reuse evidence for the same revision, scope and conditions. Repeat missing or invalidated checks. Return failed acceptance for rework. Send new findings to intake.
 
