@@ -23,4 +23,5 @@ Lock **this** thread into strict orchestrator-only mode until the user explicitl
 Read each linked reference at most once per thread and reuse it across turns:
 
 - **Team sizing/composition, model/reasoning overrides, and quota advice:** [routing-policy.md](../t3-orchestration/reference/routing-policy.md).
+- **Preloaded providers, model IDs, and mix-and-match routing:** [providers.md](../t3-orchestration-providers/reference/providers.md) (configure or refresh via `$t3-orchestration-providers`).
 - **Launcher rules or non-default dispatch (cross-provider `delegate_task`, top-level threads, custom checkouts/forks, remote machines):** [t3-new subagent rules](../t3-new/SKILL.md#subagents) and, when top-level threads are explicitly requested, [Threads](../t3-new/SKILL.md#threads). Ignore `t3-new`'s bare-invocation table while this mode is active.

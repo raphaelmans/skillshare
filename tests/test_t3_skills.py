@@ -12,9 +12,11 @@ from inventory_agent_text import parse_frontmatter
 T3_SKILLS = (
     ROOT / "t3-orchestration",
     ROOT / "t3-orchestrator-mode",
+    ROOT / "t3-orchestration-providers",
     ROOT / "t3-new",
 )
 ROUTING_POLICY = ROOT / "t3-orchestration/reference/routing-policy.md"
+PROVIDERS_REF = ROOT / "t3-orchestration-providers/reference/providers.md"
 HARDCODED_MODELS = re.compile(
     r"\b(neon|carbon|hydrogen|astra|sol|luna|fable|opus|sonnet|haiku)\b",
     re.I,
@@ -55,3 +57,16 @@ class T3Skills(unittest.TestCase):
     def test_routing_policy_has_no_hardcoded_models(self):
         matches = HARDCODED_MODELS.findall(read(ROUTING_POLICY))
         self.assertEqual(matches, [], f"Found hardcoded model names: {matches}")
+
+    def test_providers_profile_wired(self):
+        self.assertTrue(PROVIDERS_REF.is_file())
+        fields = parse_frontmatter(read(ROOT / "t3-orchestration-providers/SKILL.md"))
+        self.assertEqual(fields.get("disable-model-invocation"), "true")
+        for path in (
+            ROUTING_POLICY,
+            ROOT / "t3-orchestration/SKILL.md",
+            ROOT / "t3-orchestrator-mode/SKILL.md",
+            ROOT / "t3-new/SKILL.md",
+        ):
+            with self.subTest(source=path.relative_to(ROOT)):
+                self.assertIn("t3-orchestration-providers/reference/providers.md", read(path))
