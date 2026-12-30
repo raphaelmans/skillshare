@@ -57,6 +57,43 @@
         "agents/openai.yaml": "sha256:bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c"
       }
     },
+    "bloodshot": {
+      "source": "https://github.com/anomalyco/bloodshot/tree/dev/skills/bloodshot",
+      "type": "github-subdir",
+      "branch": "dev",
+      "installed_at": "2026-12-30T18:36:01.872772+08:00",
+      "repo_url": "https://github.com/anomalyco/bloodshot.git",
+      "subdir": "skills/bloodshot",
+      "version": "28a7d87",
+      "tree_hash": "1885f221253a36b29d010689f0332a0f85fa651d",
+      "commit": "28a7d870141fec85c0468d960c206c8b3cd78644",
+      "file_hashes": {
+        "SKILL.md": "sha256:67e54521b9f799245172ffee157a8b199ead8e0748c445323da71980d589e606",
+        "examples/celadon.blood": "sha256:2fb67083589b1f540cb53c0cbd457850d5aca92873252518ca024e176f4489f8",
+        "examples/copper_relay.blood": "sha256:d07c4655d79f795eaf09cbb8dd7dfa982ac1f3ebabccb92085f1507bfdef200a",
+        "examples/fur_detail.blood": "sha256:0f4db35ee22c1775f1fb343361c03c10f70911e2eb59a76204c5600c68fc7e71",
+        "references/acting.md": "sha256:b5410d0e83f0cd5da961cd40e00635c5b7737d72419db4ddb38dab56ffa14f8d",
+        "references/camera.md": "sha256:1d3039ee6290c629b467ecfd0cb871119d7e7a6d52f1a64e17b37e43f86012bd",
+        "references/direction.md": "sha256:9086c4b160f72ef9ed81921332f7725733047edfd10d083f282e546af9837aba",
+        "references/engine.md": "sha256:8bbbfaa0107c444153fb22afc7889934a89a2d11282688ad1c954b9a5da601f7",
+        "references/first-film.md": "sha256:457665996db65f1dc955224e9a6ad72f1d216fb4af109ee850a2f650b740a635",
+        "references/footage.md": "sha256:bc3a2c4887c9b5d39361ee37dc2752836101d310b0153a9810e9a5a09ec2e11f",
+        "references/geometry.md": "sha256:e97015953e3706657cd3d57d58547c03bdc521117833661006db06a238336ea5",
+        "references/grade.md": "sha256:80c95688baecac24836e841d862b9c58b2ce708997b1726f91dd9332198538d6",
+        "references/graphics.md": "sha256:f0de5f92de9675203911d6e37e5f5e27038d846e4c34f5289c124c343a4ac064",
+        "references/iteration.md": "sha256:1b6a60fd2230906da5ed52545e322fa040fb5dd533679f1e8b115c02471a1cec",
+        "references/lighting.md": "sha256:7df61a9201405c0ab1accde2f6190d32b04131a83d8916f7be1b3302697b3b7d",
+        "references/liquid.md": "sha256:962acf0ab749df03083a362de454afd692cdff6ac54689301d1a31a652c64dd9",
+        "references/materials.md": "sha256:351ab4c09a306e3679b2a7aeaa18ea03a6340f95d69f6f35d3a938f54d4ef5ba",
+        "references/qa.md": "sha256:26cef58b646069f4381e98d140daceb06300db53eed485f739c2fd2af25874b8",
+        "references/rendering.md": "sha256:bf38016023edf2634d8f8a36b447a34f9dd37e6c7d2d71f0a30a4c82b255d4eb",
+        "references/sim-limits.md": "sha256:364afa5f731ad316bf64880695dfabf47f0cd93a0ae1bd165a1614643160d79c",
+        "references/simulation.md": "sha256:068dab5504091bacdb00bc3a82c17601fb562bff37961ebf455b9117ad12dd05",
+        "references/sound.md": "sha256:cdde5205f632a89fa5cd1d3b3877abde2d638c5a69077437e05f83fdeae45169",
+        "references/type-effects.md": "sha256:b98598974f24b09be1a78b421a9bd48ebaf299247f00eefbecfa6169b096ba10",
+        "scripts/shot": "sha256:d710070d4d78f89e21c76f227eb2b700868630d7ae217b7eb179a4cabaf64310"
+      }
+    },
     "code-review": {
       "source": "github.com/mattpocock/skills/skills/engineering/code-review",
       "type": "github-subdir",
@@ -4886,6 +4923,13 @@
         "skills/productivity/to-questionnaire",
         "skills/productivity/wait-what",
         "skills/productivity/writing-for-agents"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/anomalyco/bloodshot.git",
+      "branch": "dev",
+      "skills": [
+        "skills/bloodshot"
       ]
     }
   ]
